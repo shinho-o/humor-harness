@@ -35,6 +35,7 @@ def main():
     key = a.analysis or next(iter(R["analyses"]))
     M = R["analyses"][key]
     sc, ct = M["score"], M["contrasts"]
+    small = M["sessions"] < 20  # 표본 부족이면 판정 글자와 색을 지운다 (그림 표현만, 잠근 분석은 그대로)
     W, H = 1080, 470
     b = f'<rect width="{W}" height="{H}" fill="#fff"/>'
     b += t(40, 40, a.title, 18, 700)
@@ -49,13 +50,13 @@ def main():
     for i, c in enumerate(CONDS):
         y = y0 + 16 + i * 52
         est, (l, h) = sc[c]["log_worth"], sc[c]["ci95"]
-        col = ACC if c.startswith("J") else GRY  # 결과가 아니라 조건 계열로 색을 정한다
+        col = GRY if small else (ACC if c.startswith("J") else GRY)  # 결과가 아니라 조건 계열로 색을 정한다
         b += t(40, y + 5, c, 15, 700, col) + t(78, y + 5, NAMES[c], 12.5, 400, INK)
         b += f'<line x1="{X(l):.1f}" y1="{y}" x2="{X(h):.1f}" y2="{y}" stroke="{col}" stroke-width="3" stroke-linecap="round"/>'
         b += f'<circle cx="{X(est):.1f}" cy="{y}" r="7" fill="{col}"/>'
         b += t(x1 + 14, y + 5, f"{est:+.2f}", 12, 400, MUT)
     top = M.get("top", {})
-    b += t(40, y0 + 5 * 52 + 22, f"1위: {top.get('first', '?')} · 2위와 {top.get('verdict', '')}", 12.5, 700, INK)
+    b += t(40, y0 + 5 * 52 + 22, "1위 판정: 표본 부족" if small else f"1위: {top.get('first', '?')} · 2위와 {top.get('verdict', '')}", 12.5, 700, INK)
     # (b) contrasts
     cv = [v for k in CONTRASTS for v in ct[k]["ci95"]] + [0]
     lo2, hi2 = min(cv) - 0.1, max(cv) + 0.1
@@ -66,15 +67,15 @@ def main():
     for i, k in enumerate(CONTRASTS):
         y = y0 + 20 + i * 60
         d = ct[k]
-        col = ACC if d["verdict"] == "더 고른다" else (BAD if d["verdict"] == "덜 고른다" else GRY)
+        col = GRY if small else (ACC if d["verdict"] == "더 고른다" else (BAD if d["verdict"] == "덜 고른다" else GRY))
         b += t(600, y - 2, k.replace(" - ", " − "), 14, 700, INK) + t(600, y + 16, MEANS[k] + "의 효과", 11.5, 400, MUT)
         b += f'<line x1="{U(d["ci95"][0]):.1f}" y1="{y}" x2="{U(d["ci95"][1]):.1f}" y2="{y}" stroke="{col}" stroke-width="3" stroke-linecap="round"/>'
         b += f'<circle cx="{U(d["est"]):.1f}" cy="{y}" r="7" fill="{col}"/>'
-        b += t(u1 + 14, y + 5, d["verdict"], 12.5, 700, col)
+        b += t(u1 + 14, y + 5, "표본 부족" if small else d["verdict"], 12.5, 700, col)
     b += t(40, H - 18, "점수 = Plackett-Luce log worth(다섯 조건 평균 0). 판정: 95% 구간이 0을 넘지 않으면 \"구분 안 됨\". 사진 40장 고정, 결론은 이 사진들에 대해서까지.", 11.5, 400, MUT)
     if M["sessions"] < 20:
         b += f'<rect x="590" y="{H - 62}" width="450" height="26" rx="4" fill="#fff4d6"/>'
-        b += t(600, H - 44, f"세션 {M['sessions']}개: 사람 단위 부트스트랩은 사람이 적으면 구간이 실제보다 좁다. 판정은 참고용.", 11.5, 700, "#9a6700")
+        b += t(600, H - 44, f"세션 {M['sessions']}개: 사람 단위 부트스트랩은 사람이 적으면 구간이 실제보다 좁아 판정하지 않는다.", 11.5, 700, "#9a6700")
     if a.fake:
         b += f'<text x="{W / 2}" y="{H / 2 + 20}" font-size="72" font-weight="700" fill="{BAD}" fill-opacity=".18" text-anchor="middle" transform="rotate(-12 {W / 2} {H / 2})">가짜 응답 예시</text>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}" role="img" '

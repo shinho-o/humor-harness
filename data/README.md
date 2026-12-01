@@ -11,8 +11,8 @@
 | `outputs/set1/` | 1차 사진 60장. `pool_7conditions.json`(P·Q·R·T·M·W·V 7개 조건 제목), K·J·J2·J3의 `*_pick.json`, J 계열 단계 파일 | AI |
 | `outputs/set2/` | 2차 사진 40장. P·K·J·J2·J3의 `*_pick.json`과 단계 파일 | AI |
 | `labels/` | AI 제목에 붙인 유머 유형 라벨 (조건을 모르는 분리 세션이 붙임). 라벨 지시문 `htype_label2_task.md`, 익명 id와 (사진, 조건) 대응표 `*_key.json` | AI |
-| `plan/analysis_plan.md` | 사전 분석 계획과 수정 1~21-3. 연구자 세션 id 두 개를 가리고, 날짜가 잘못 적힌 수정 20~21 제목 다섯 개를 커밋 시각에 맞춘 공개본 (맨 위 안내 참고) | 연구자 + AI |
-| `plan/*.lock` | sha256 잠금 원본. `python data/plan/verify_locks.py`로 이 저장소 파일과 맞춰 볼 수 있다. `analysis.lock`만 이 저장소에서 새로 만든 것(분석 스크립트, 수정 21-3) | |
+| `plan/analysis_plan.md` | 사전 분석 계획과 수정 1~21-5. 계획 본문에 적혀 있던 연구자 세션 id 두 개를 가리고(군중 분석에서 뺀 연구자 세션은 모두 3개), 날짜가 잘못 적힌 수정 20~21 제목 다섯 개를 커밋 시각에 맞춘 공개본 (맨 위 안내 참고) | 연구자 + AI |
+| `plan/*.lock` | sha256 잠금 원본. `python data/plan/verify_locks.py`로 이 저장소 파일과 맞춰 볼 수 있다. `analysis.lock`만 이 저장소에서 새로 만든 것(분석 스크립트, 수정 21-3과 21-4) | |
 | `photo_set2.json` | 2차 사진 40장 id와 연구자가 뺀 18장 id (원본 그대로, 잠금 해시 일치) | 연구자 |
 | `photos.md` | 사진 세트 설명과 위키미디어 공용 자유 이용 사진 주소 | |
 | `owner_test/` | 연구자 본인 테스트 응답 집계 (군중 분석에서 제외) | 연구자 |
