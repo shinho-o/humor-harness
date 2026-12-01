@@ -1,0 +1,2 @@
+# 분석 스크립트 잠금 (군중 결과 보기 전, 2026-12-02). 원래 저장소 main 커밋 a0e39fe에 tools/pl_bootstrap.py로 같은 해시가 잠겨 있다 (분석 계획 수정 21-3)
+1e67662fd95ccc717ea4a9c4aa54a06af55d6a95a5888543f1376a236dc13a69 *analysis/pl_bootstrap.py

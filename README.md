@@ -13,11 +13,11 @@
 **방법.**
 - 조건 다섯 개: P(지시만), K(지식을 한 번에), J(지식을 6단계로), J2(J와 같은 발상에 말투 단계만 교체), J3(다리는 메모만, 말은 마지막에 처음 씀). 모든 단계는 서로 기억을 나누지 않는 분리 세션.
 - 평가: 블라인드 유형 테스트. 사진마다 다섯 조건 중 셋을 균형 있게 보여 주고 "가장 재밌음"과 "가장 별로"를 고르게 한다(best-worst). 분석은 Plackett-Luce, 사람 단위 부트스트랩 95% 구간.
-- 예측·대비·제외 규칙을 응답 전에 적고 sha256으로 잠가 바로 커밋했다. 응답이 들어온 뒤 설계를 바꾸면 "수정 N"으로 덧붙이고 다시 잠갔다 (수정 1~21-2).
+- 예측·대비·제외 규칙을 응답 전에 적고 sha256으로 잠가 바로 커밋했다. 응답이 들어온 뒤 설계를 바꾸면 "수정 N"으로 덧붙이고 다시 잠갔다 (수정 1~21-3).
 - AI 판정은 정답으로 쓰지 않는다. 연구자 본인 응답은 군중 분석에서 뺀다.
 
 **주요 결과 (지금까지).**
-- 말투 층이 실제로 망가졌고, 고칠 수 있었다. J의 최종 제목 중 명사형 끝맺음(~임/~함)이 42%로 P(12%)·K(10%)보다 높았다. 말투 단계만 바꾼 J2와 J3에서는 0%가 됐다 (1차 사진 60장).
+- 말투 층이 실제로 망가졌고, 고칠 수 있었다. J의 최종 제목 중 명사형 끝맺음(~임/~함/~중 등)이 40%로 P(23%)·K(20%)보다 높았다. 생겨난 곳은 다리 단계였다: ② 렌즈 발상에서는 19%였는데 ③ 다리 문장에서 42%로 뛰었고, 그 뒤 단계는 이를 거의 줄이지 못했다. 말투 단계를 바꾼 J2와 J3의 최종 제목에서는 0%다 (1차 사진 60장, 정의와 계산은 `analysis/tone_stats.py`).
 - 연구자 본인 테스트(30문항, 군중 분석 제외)에서 J는 20번 중 13번 "가장 별로", 17번 "말투 어색"이었다. J2·J3의 어색 표시는 3번, 1번.
 - 영어 뉴요커 캡션으로 층을 하나씩 빼 본 실험에서 확인된 효과는 "후보를 많이 만들고 고르기"뿐이었다 (+11.4 백분위, 95% 구간 4.0~18.7). 원리·문화·청중 층은 구간이 0을 넘었다. 채점은 사람 투표가 아니라 군중 취향을 63% 맞히는 모델(짝 정확도 0.626) 기준이다.
 - 앞선 한국어 심사 페이지(21명, 370평가)에서 사람 명작 제목의 "웃김" 비율은 12%로 AI 조건들(4~17%)과 구간이 모두 겹쳤다. 한 개씩 절대 평가하는 형식으로는 차이를 잡기 어렵다는 근거로 보고 짝·셋 비교로 바꿨다.
@@ -31,7 +31,7 @@
 
 ## Abstract (English)
 
-This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings rose to 42% in J and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and a field trial of AI comments on Instagram failed.
+This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and a field trial of AI comments on Instagram failed.
 
 ## 그림
 
@@ -39,7 +39,7 @@ This repository archives a class project at Seoul National University ("AI-based
 
 ![조건 다섯 개 P, K, J, J2, J3가 무엇을 주고 어떤 단계를 거치는지 비교한 표](figures/fig2_conditions.svg)
 
-![말투 변화: 명사형 끝맺음 비율 P 12%, K 10%, J 42%, J2 0%, J3 0%와 평균 길이 P 21자, K 15.4자, J 20.8자, J2 18.8자, J3 19.9자](figures/fig3_tone.svg)
+![말투 변화: 명사형 끝맺음 비율 P 23%, K 20%, J 40%, J2 0%, J3 0%와 평균 길이 P 21.1자, K 15.4자, J 20.8자, J2 18.8자, J3 19.9자](figures/fig3_tone.svg)
 
 ## 왜 했나
 
@@ -103,7 +103,7 @@ AI가 쓴 유머는 매끄럽지만 웃기지 않다는 말을 자주 듣는다.
 
 | 무엇 | 결과 | 읽는 법 |
 |---|---|---|
-| 말투 (1차 60장) | 명사형 끝맺음 P 12%, K 10%, J 42%, J2 0%, J3 0% | J의 말투 층이 망가졌고, 말투 단계만 바꿔 고칠 수 있었다. 웃겨졌는지는 별개 |
+| 말투 (1차 60장) | 명사형 끝맺음 P 23%, K 20%, J 40%, J2 0%, J3 0% (2차 40장: P 33%, K 20%, J 45%, J2 0%, J3 0%) | J의 명사형은 ③ 다리 단계에서 생겼다(② 19% → ③ 42%). 말투 단계를 바꾼 J2·J3에서 사라졌다. 웃겨졌는지는 별개 ([`sense/02_tone.md`](sense/02_tone.md)) |
 | 연구자 본인 2판 30문항 | 가장 재밌음 P 6, K 7, J 3, J2 6, J3 7 / 가장 별로 J 13 | 한 사람, 블라인드 아님. 군중 분석에서 제외 ([`data/owner_test/`](data/owner_test/README.md)) |
 | 유형 테스트 2판 군중 | 표본이 작아 아직 분석 전 | 잠근 대비 네 개 모두 미확인 |
 | 유형 테스트 1판 파일럿 6명 | "셋 다 재미없음" 45%, 가장 많이 고른 조건은 기본 지시 P(41개 중 10개) | 원리를 준 조건이 P를 이기지 못했다 |
@@ -112,7 +112,11 @@ AI가 쓴 유머는 매끄럽지만 웃기지 않다는 말을 자주 듣는다.
 | AI 제목 360개 유형 라벨 | 47%가 "표정 해설" 한 유형에 몰림. 다른 지시문의 세션이 글자까지 같은 제목을 낸 사진이 60장 중 7장 | 원리 목록을 줘도 실제로 쓰는 원리는 쏠린다 |
 
 정직하게 적어 둘 한계
-- **J의 말투가 무너졌다.** 말맛 지시를 가장 많이 준 조건이 말투가 가장 나빴다. 댓글에서 뽑은 기준을 제목 자리에 넣은 탓으로 본다.
+- **J의 말투가 무너졌다.** 말맛 지시를 가장 많이 준 조건이 말투가 가장 나빴다. 단계 파일을 세어 보면 명사형은 ③ 다리 단계에서 생겼다(1차: ② 렌즈 발상 19% → ③ 다리 42% → ⑤ 다듬기 뒤 37% → 최종 40%). 다리가 요약하듯 문장을 만들고, ⑤ 다듬기가 "뜻은 바꾸지 말 것" 지시 아래 그 말투를 거의 못 고친 것으로 본다. 댓글에서 뽑은 말맛 기준을 제목 자리에 준 것도 다듬기에서 고치지 못한 이유 중 하나일 수 있다.
+- **J2의 0%는 필터 덕분일 수 있다.** J2의 ⑤' 뒤에는 명사형 끝맺음을 지우는 BLOCK2가 있고, 남아 있는 파일(`J2_s5.json`)은 필터 뒤의 것이라 말투 단계가 스스로 얼마나 줄였는지는 알 수 없다. J3는 필터 전 파일(`J3_s5.json`)이 남아 있고 거기서도 480개 중 1개(0.2%)뿐이었다.
+- **J − K에는 구조 말고도 다른 차이가 섞여 있다.** J는 사진마다 후보를 8개쯤 만들어 필터를 거친 뒤 AI가 하나를 고르고(⑥), K는 한 번에 하나를 쓴다. 그래서 J − K는 "단계로 나누기"의 효과와 "후보를 많이 만들고 고르기"의 효과를 나누지 못한다. 뉴요커 실험에서 확인된 효과가 바로 후보 많이 만들고 고르기였다.
+- **J2 − J도 말투 단계만의 차이가 아니다.** ⑤ 지시문 말고도 말투 예시 파일(커뮤니티 웃음 댓글 100개 → 사람 명작 제목 80개), 정규식 필터(BLOCK → BLOCK2, 명사형·"~한 이유" 차단 추가), ⑥ 고르기 지시문("짤 제목", "설명조·AI 말투 감점" 추가)이 함께 바뀌었다.
+- **세션 묶음 수가 조건마다 다르다.** 2차 40장 원래 실행 코드(`tools/gen_set2.py`, `tools/joker_pipeline.py`, `joker_J2.py`, `joker_J3.py`) 기준으로 P는 40장 전체를 세션 1개, K는 20장씩 세션 2개, J 계열의 사진별 단계(①·③·⑤·⑥, J3의 메모·쓰기·고르기)는 13~14장씩 세션 3개로 나눴다. J ② 렌즈는 렌즈마다 세션 1개(7개)가 40장 전체를, J3 말투 바꾸기 렌즈는 세션 1개가 40장 전체를 봤다. 한 세션이 보는 사진 수가 다르면 사진끼리 서로 영향을 주는 정도도 다르다. 1차 60장의 P(앞선 실험의 기본 지시 조건)와 K는 이 스크립트로 만들지 않았고 묶음 수 기록이 남아 있지 않다.
 - **친구들의 반응이 차가웠다.** 파일럿 피드백은 "30~40대가 지은 것 같다", "AI 같다", 동물 사진에 제목 다는 형식이 "2010년 감성"이라는 것이었다.
 - **현장 시험은 실패했다.** 실험 계정(소개란에 AI 실험 명시)으로 공개 유머 계정 게시물에 AI 댓글 5개를 달았는데, 구조를 거치지 않은 댓글이었고 상위 사람 댓글과 거리가 멀었다. 연구자가 5개를 모두 지웠다. 그 뒤 만든 댓글 구조의 결과도 연구자 판정을 넘지 못했다 ([`sense/03_insta_layer.md`](sense/03_insta_layer.md)).
 - **군중 표가 적다.** 핵심 비교는 아직 결론이 없다. 응답자는 지인 중심 20대 초중반이고 남성 쪽으로 쏠려 있다.
@@ -149,19 +153,37 @@ python run/run_cli.py stage --cli "claude -p --allowedTools Read Write Glob" \
 python run/run_cli.py stage --cli "codex exec --full-auto --skip-git-repo-check" ...
 ```
 
-조건별 전체 순서는 [`AGENTS.md`](AGENTS.md)(같은 내용이 `CLAUDE.md`)에 있다. 코딩 에이전트에게 "AGENTS.md대로 J3를 inputs/example_posts.json에 돌려 줘"라고 하면 된다. 결과는 `runs/<날짜>_<모델>_<조건>/`에 쌓이고, `run_cli.py blind`로 조건 이름을 가린 비교 파일을 만들 수 있다. 사람에게 투표를 받기 전에 예측을 파일로 적고 sha256으로 잠가 두기를 권한다.
+조건별 전체 순서는 [`AGENTS.md`](AGENTS.md)에 있다 (`CLAUDE.md`는 이 파일을 불러오는 한 줄이다). 코딩 에이전트에게 "AGENTS.md대로 J3를 inputs/example_posts.json에 돌려 줘"라고 하면 된다. 결과는 `runs/<날짜>_<모델>_<조건>/`에 쌓이고, `run_cli.py blind`로 조건 이름을 가린 비교 파일을 만들 수 있다. 사람에게 투표를 받기 전에 예측을 파일로 적고 sha256으로 잠가 두기를 권한다.
 
-잠금 확인: `python data/plan/verify_locks.py` (이 저장소로 옮긴 파일 27개가 원래 잠금 해시와 일치한다. 공개용으로 고친 3개는 `data/README.md`에 적었다).
+실행기의 동작: 세션이 하나라도 실패하면(출력 없음, JSON 오류, 시간 초과, CLI 실행 실패) 성공한 묶음만 합쳐 저장하고 빠진 id를 알린 뒤 종료 코드 1로 끝난다. 단계마다 `runs/<run>/<저장 이름>/`에 TASK.md, stdout·stderr, CLI 문자열과 모델을 남긴다. `pick`은 고르기 결과가 없거나 범위 밖인 id를 조용히 0번으로 채우지 않고 빼며 종료 코드 1을 낸다(`--fallback-first`를 주면 0번을 쓰고 표시를 남긴다). 필터에는 원래 실행에서 끈 두 옵션 `--skip-short-refs 3`, `--allow-polite`가 있다 ([`structure/common/filters.md`](structure/common/filters.md)). 가짜 CLI로 실패 처리를 시험하려면 `python run/tests/test_run_cli.py`.
+
+잠금 확인: `python data/plan/verify_locks.py`. 원래 잠금 해시는 대부분 Windows 작업 폴더(CRLF)에서 계산했으므로, 스크립트는 파일마다 그대로·LF·CRLF 세 가지 해시를 대어 보고 어느 형태로 맞았는지 찍는다. 그래서 저장소를 LF로 받든 CRLF로 받든 결과가 같다. 지금 판에서는 옮긴 파일 27개(원래 CRLF 24개, 줄바꿈 없는 파일 3개)와 분석 스크립트 잠금 1개(`data/plan/analysis.lock`)가 일치하고, 다른 6개는 잠금 대상 중 공개본에서 고친 파일 3개(`data/README.md`)와 다시 잠그기 전의 이전 판 해시 3개다.
+
+## 분석 스크립트
+
+```
+# 말투: 명사형 끝맺음 비율과 평균 길이 (1차·2차, 조건별 최종 제목과 J 계열 단계 파일)
+python analysis/tone_stats.py                     # → analysis/tone_stats.json
+
+# 유형 테스트 2판: Plackett-Luce + 사람 단위 부트스트랩 (numpy 필요)
+python analysis/make_fake_responses.py            # → analysis/fake_responses.csv (가짜 응답)
+python analysis/pl_bootstrap.py analysis/fake_responses.csv --out analysis/pl_result_fake.json
+# 실제 응답: 시트 '유형 테스트 2' 탭을 CSV로 받아
+python analysis/pl_bootstrap.py <응답.csv> --exclude-sessions <연구자 세션 id 파일> --out <결과.json>
+```
+
+`pl_bootstrap.py`는 분석 계획 수정 21·21-2를 옮긴 것이고, 군중 결과를 보기 전에 sha256으로 잠갔다(수정 21-3, `data/plan/analysis.lock`). 순위로 읽는 법: 가장 재밌음 > 남은 하나 > 가장 별로, "둘 다 비슷합니다"면 1위만, "셋 다 재미없음"은 순위 정보 없이 비율로만 센다. 주 분석은 성의 없는 세션을 빼고 경로를 합쳐서, 민감도 분석은 성의 없는 세션 포함, pumasi 제외, pumasi만. 가짜 응답 결과(`analysis/pl_result_fake.json`)는 스크립트가 돈다는 확인일 뿐 실험 결과가 아니다. 응답 원자료는 이 저장소에 없다.
 
 ## 저장소 구성
 
 ```
-README.md, PORTFOLIO.md, AGENTS.md(=CLAUDE.md), LICENSE
+README.md, PORTFOLIO.md, AGENTS.md(CLAUDE.md는 이것을 불러오는 한 줄), LICENSE, CITATION.cff
 sense/       연구자의 웃음 감각, 말투 분석, 인스타 층, 가설 보드, 연구 노트 요약
 structure/   조건별·단계별 지시문 (P, K, J, J2, J3, comment, common)
 examples/    직접 채울 예시 파일의 빈 틀
 data/        어휘·밈 사전, AI 산출물, 유형 라벨, 분석 계획과 잠금, 사진 설명, 연구자 테스트 집계
-run/         run_cli.py (단계 실행기, 필터, 고르기 합치기, 블라인드 파일)
+run/         run_cli.py (단계 실행기, 필터, 고르기 합치기, 블라인드 파일), tests/ (가짜 CLI 시험)
+analysis/    tone_stats.py (명사형 비율), pl_bootstrap.py (잠근 투표 분석), 가짜 응답 생성기
 inputs/      예시 입력 (지어낸 장면 설명 3개)
 figures/     그림 (fig1~fig3)
 ```
@@ -170,7 +192,7 @@ figures/     그림 (fig1~fig3)
 
 ## 라이선스
 
-코드(`run/`, `data/plan/verify_locks.py`)는 MIT ([`LICENSE`](LICENSE)). 문서와 데이터(`sense/`, `structure/`, `data/`, `examples/`, `inputs/`)는 CC BY 4.0이다. 사진과 다른 사람의 글은 포함하지 않았고 이 라이선스의 대상도 아니다.
+코드(`run/`, `analysis/`, `data/plan/verify_locks.py`)는 MIT ([`LICENSE`](LICENSE)). 문서와 데이터(`sense/`, `structure/`, `data/`, `examples/`, `inputs/`)는 CC BY 4.0이다. 사진과 다른 사람의 글은 포함하지 않았고 이 라이선스의 대상도 아니다.
 
 ## 만든 방식
 

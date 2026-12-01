@@ -5,5 +5,9 @@ authors:
   - family-names: Yoon
     given-names: Shinhoo
 repository-code: "https://github.com/shinho-o/humor-harness"
-license: MIT
+# 코드(run/, analysis/, data/plan/verify_locks.py)는 MIT, 문서와 데이터(sense/, structure/, data/, examples/, inputs/)는 CC-BY-4.0.
+# CFF의 license 칸은 어느 파일에 어느 라이선스인지 나눠 적을 수 없어 두 식별자를 목록으로 적는다. 나누는 기준은 README.md "라이선스".
+license:
+  - MIT
+  - CC-BY-4.0
 date-released: 2026-12-02

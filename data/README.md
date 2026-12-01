@@ -11,8 +11,8 @@
 | `outputs/set1/` | 1차 사진 60장. `pool_7conditions.json`(P·Q·R·T·M·W·V 7개 조건 제목), K·J·J2·J3의 `*_pick.json`, J 계열 단계 파일 | AI |
 | `outputs/set2/` | 2차 사진 40장. P·K·J·J2·J3의 `*_pick.json`과 단계 파일 | AI |
 | `labels/` | AI 제목에 붙인 유머 유형 라벨 (조건을 모르는 분리 세션이 붙임). 라벨 지시문 `htype_label2_task.md`, 익명 id와 (사진, 조건) 대응표 `*_key.json` | AI |
-| `plan/analysis_plan.md` | 사전 분석 계획과 수정 1~21-2. 연구자 세션 id 두 개만 가린 공개본 | 연구자 + AI |
-| `plan/*.lock` | sha256 잠금 원본. `python data/plan/verify_locks.py`로 이 저장소 파일과 맞춰 볼 수 있다 | |
+| `plan/analysis_plan.md` | 사전 분석 계획과 수정 1~21-3. 연구자 세션 id 두 개를 가리고, 날짜가 잘못 적힌 수정 20~21 제목 다섯 개를 커밋 시각에 맞춘 공개본 (맨 위 안내 참고) | 연구자 + AI |
+| `plan/*.lock` | sha256 잠금 원본. `python data/plan/verify_locks.py`로 이 저장소 파일과 맞춰 볼 수 있다. `analysis.lock`만 이 저장소에서 새로 만든 것(분석 스크립트, 수정 21-3) | |
 | `photo_set2.json` | 2차 사진 40장 id와 연구자가 뺀 18장 id (원본 그대로, 잠금 해시 일치) | 연구자 |
 | `photos.md` | 사진 세트 설명과 위키미디어 공용 자유 이용 사진 주소 | |
 | `owner_test/` | 연구자 본인 테스트 응답 집계 (군중 분석에서 제외) | 연구자 |
@@ -43,7 +43,7 @@ AI 산출물 안의 문장을 다른 사람이 쓴 예시(원래 실행의 비�
 
 ## 잠금(sha256)에 대해
 
-예측·가설·분석 계획은 결과를 보기 전에 sha256으로 잠갔고, 잠금 파일은 바로 원래 저장소 main 브랜치에 커밋했다. 커밋 시각이 사전 잠금의 증거다. 이 저장소로 옮긴 AI 산출물·사전·사진 목록은 대부분 잠금 해시와 그대로 일치한다 (`verify_locks.py` 기준 27개 일치). 공개본에서 고친 3개(사전, 2차 P_pick, 2차 J3_pick)는 일치하지 않는다. 분석 계획 공개본은 세션 id를 가려서 해시가 맞지 않는다. 원래 코드(`tools/*.py`)와 P·K 지시문 원본은 이 저장소에 파일로 넣지 않고 문자열만 `structure/`로 옮겼다 (P는 사진 id 목록 자리를 `{ids}`로 바꿨다).
+예측·가설·분석 계획은 결과를 보기 전에 sha256으로 잠갔고, 잠금 파일은 바로 원래 저장소 main 브랜치에 커밋했다. 커밋 시각이 사전 잠금의 증거다. 이 저장소로 옮긴 AI 산출물·사전·사진 목록은 대부분 잠금 해시와 그대로 일치한다 (`verify_locks.py` 기준 27개, 원래 CRLF로 잠근 24개와 줄바꿈 없는 파일 3개. 스크립트가 LF·CRLF 형태를 모두 대어 보므로 어느 쪽으로 받아도 같다). 잠금 대상 중 공개본에서 고친 파일 3개(사전 `joker_lexicon_current.json`, 2차 `P_pick.json`, 2차 `J3_pick.json`)는 일치하지 않는다. 분석 계획 공개본은 세션 id를 가려서 해시가 맞지 않는다. 원래 코드(`tools/*.py`)와 P·K 지시문 원본은 이 저장소에 파일로 넣지 않고 문자열만 `structure/`로 옮겼다 (P는 사진 id 목록 자리를 `{ids}`로 바꿨다).
 
 ## 공개본에서 고친 것
 
@@ -52,7 +52,7 @@ AI 산출물 안의 문장을 다른 사람이 쓴 예시(원래 실행의 비�
 - `lexicon/joker_lexicon_current.json`, `lexicon/dictionary_L3w.md`: 메신저 서비스 안의 게임을 설명한 항목 1개를 뺐다.
 - `outputs/set2/`의 `P_pick.json`, `J3_pick.json`, `J2_s5.json`, `J3_memo.json`, `s2.json`, `s3.json`, `s4_keep.json`, `s5.json`: AI 문장 9개에 나온 메신저 서비스 이름을 "메신저"로 바꿨다.
 
-그래서 이 파일들의 sha256은 원래 잠금과 다르다. `verify_locks.py`는 이 파일들을 "공개본에서 고침"으로 표시한다.
+고친 파일은 모두 10개(사전 2개, 산출물 8개)이고, 그중 잠금 해시가 있는 것은 위의 3개다. 이 3개는 `verify_locks.py`가 "공개본에서 고침"으로 표시한다. 나머지 7개는 원래 잠금 대상이 아니었다.
 
 ## 라벨 번호
 

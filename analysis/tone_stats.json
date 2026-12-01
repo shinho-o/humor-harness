@@ -1,0 +1,261 @@
+{
+ "definition": "명사형 끝맺음 비율과 평균 길이를 계산한다 (의존성 없음, Python 3.9+).\n\n정의 (이 저장소의 숫자는 모두 이 정의 하나로 계산한다)\n  1. 문장: pick 파일은 사진마다 최종 문장 1개(`cap`, 1차 P는 pool_7conditions.json의 \"P\"),\n     단계 파일은 사진마다 있는 후보 문장 전부(`line`, ② 렌즈 발상은 `x`, ① 뻔한 반응은 `obvious`).\n  2. 끝 정리: 문장 끝에서부터 한글 음절(가~힣)·영문·숫자가 아닌 글자를 모두 지운다.\n     공백, 마침표·느낌표·물음표·말줄임표, 따옴표, 괄호, ㅋ·ㅎ·ㅠ 같은 낱자, 이모지가 여기에 든다.\n     예: \"꺾어 옴)\" → \"꺾어 옴\", \"대기 중ㅋㅋ\" → \"대기 중\".\n  3. 명사형: 끝 정리 뒤 마지막 글자가 임·함·됨·옴·음·중 중 하나다.\n     정규식 `(임|함|됨|옴|음|중)$`. 파이프라인의 BLOCK2 명사형 규칙과 같은 글자 목록이다.\n     어휘 판단은 하지 않는다. 그래서 \"게임\", \"얼음\" 같은 명사도 걸리고, \"-짐·-감·-침\" 같은 다른 -ㅁ 명사형은 걸리지 않는다.\n     문장이 여러 줄이거나 대화 두 마디여도 문장 전체의 끝만 본다.\n  4. 분모: 그 파일의 문장 수 (빈 문장 제외).\n  5. 평균 길이: 원래 문장(끝 정리 전)의 글자 수 평균, 공백 포함 (Python len).\n\n참고로 같은 문장에 받침 ㅁ 전체(-짐·-감 등 포함, 명사 오탐 포함) 기준도 `broad_m`으로 함께 적는다. 본문 숫자는 위 정의만 쓴다.",
+ "sets": {
+  "set1": {
+   "P": {
+    "n": 60,
+    "nominal": 14,
+    "share": 0.2333,
+    "mean_len": 21.1,
+    "broad_m": 20,
+    "broad_m_share": 0.3333,
+    "file": "data/outputs/set1/pool_7conditions.json"
+   },
+   "K": {
+    "n": 60,
+    "nominal": 12,
+    "share": 0.2,
+    "mean_len": 15.4,
+    "broad_m": 16,
+    "broad_m_share": 0.2667,
+    "file": "data/outputs/set1/K_pick.json"
+   },
+   "J": {
+    "n": 60,
+    "nominal": 24,
+    "share": 0.4,
+    "mean_len": 20.8,
+    "broad_m": 36,
+    "broad_m_share": 0.6,
+    "file": "data/outputs/set1/J_pick.json"
+   },
+   "J2": {
+    "n": 60,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 18.8,
+    "broad_m": 0,
+    "broad_m_share": 0.0,
+    "file": "data/outputs/set1/J2_pick.json"
+   },
+   "J3": {
+    "n": 60,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 19.9,
+    "broad_m": 3,
+    "broad_m_share": 0.05,
+    "file": "data/outputs/set1/J3_pick.json"
+   },
+   "J s1 뻔한 반응": {
+    "n": 480,
+    "nominal": 67,
+    "share": 0.1396,
+    "mean_len": 6.0,
+    "broad_m": 125,
+    "broad_m_share": 0.2604,
+    "file": "data/outputs/set1/s1.json"
+   },
+   "J s2 렌즈 발상": {
+    "n": 2095,
+    "nominal": 387,
+    "share": 0.1847,
+    "mean_len": 11.4,
+    "broad_m": 493,
+    "broad_m_share": 0.2353,
+    "file": "data/outputs/set1/s2.json"
+   },
+   "J s3 다리": {
+    "n": 480,
+    "nominal": 203,
+    "share": 0.4229,
+    "mean_len": 23.3,
+    "broad_m": 291,
+    "broad_m_share": 0.6062,
+    "file": "data/outputs/set1/s3.json"
+   },
+   "J s4 겹침 필터 뒤": {
+    "n": 405,
+    "nominal": 169,
+    "share": 0.4173,
+    "mean_len": 23.0,
+    "broad_m": 246,
+    "broad_m_share": 0.6074,
+    "file": "data/outputs/set1/s4_keep.json"
+   },
+   "J s5 다듬기+BLOCK 뒤": {
+    "n": 403,
+    "nominal": 147,
+    "share": 0.3648,
+    "mean_len": 19.4,
+    "broad_m": 218,
+    "broad_m_share": 0.5409,
+    "file": "data/outputs/set1/s5.json"
+   },
+   "J2 s5 말투 다듬기+BLOCK2 뒤": {
+    "n": 405,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 21.4,
+    "broad_m": 2,
+    "broad_m_share": 0.0049,
+    "file": "data/outputs/set1/J2_s5.json"
+   },
+   "J3 말투 바꾸기 렌즈": {
+    "n": 300,
+    "nominal": 10,
+    "share": 0.0333,
+    "mean_len": 26.2,
+    "broad_m": 11,
+    "broad_m_share": 0.0367,
+    "file": "data/outputs/set1/J3_tonelens.json"
+   },
+   "J3 s5 처음 쓴 문장(필터 전)": {
+    "n": 480,
+    "nominal": 1,
+    "share": 0.0021,
+    "mean_len": 22.3,
+    "broad_m": 7,
+    "broad_m_share": 0.0146,
+    "file": "data/outputs/set1/J3_s5.json"
+   },
+   "J3 필터 뒤": {
+    "n": 387,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 22.1,
+    "broad_m": 4,
+    "broad_m_share": 0.0103,
+    "file": "data/outputs/set1/J3_keep.json"
+   }
+  },
+  "set2": {
+   "P": {
+    "n": 40,
+    "nominal": 13,
+    "share": 0.325,
+    "mean_len": 22.2,
+    "broad_m": 17,
+    "broad_m_share": 0.425,
+    "file": "data/outputs/set2/P_pick.json"
+   },
+   "K": {
+    "n": 40,
+    "nominal": 8,
+    "share": 0.2,
+    "mean_len": 14.4,
+    "broad_m": 15,
+    "broad_m_share": 0.375,
+    "file": "data/outputs/set2/K_pick.json"
+   },
+   "J": {
+    "n": 40,
+    "nominal": 18,
+    "share": 0.45,
+    "mean_len": 21.1,
+    "broad_m": 25,
+    "broad_m_share": 0.625,
+    "file": "data/outputs/set2/J_pick.json"
+   },
+   "J2": {
+    "n": 40,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 21.1,
+    "broad_m": 0,
+    "broad_m_share": 0.0,
+    "file": "data/outputs/set2/J2_pick.json"
+   },
+   "J3": {
+    "n": 40,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 19.3,
+    "broad_m": 0,
+    "broad_m_share": 0.0,
+    "file": "data/outputs/set2/J3_pick.json"
+   },
+   "J s1 뻔한 반응": {
+    "n": 320,
+    "nominal": 63,
+    "share": 0.1969,
+    "mean_len": 7.4,
+    "broad_m": 78,
+    "broad_m_share": 0.2437,
+    "file": "data/outputs/set2/s1.json"
+   },
+   "J s2 렌즈 발상": {
+    "n": 1400,
+    "nominal": 270,
+    "share": 0.1929,
+    "mean_len": 11.7,
+    "broad_m": 370,
+    "broad_m_share": 0.2643,
+    "file": "data/outputs/set2/s2.json"
+   },
+   "J s3 다리": {
+    "n": 320,
+    "nominal": 122,
+    "share": 0.3812,
+    "mean_len": 23.5,
+    "broad_m": 183,
+    "broad_m_share": 0.5719,
+    "file": "data/outputs/set2/s3.json"
+   },
+   "J s4 겹침 필터 뒤": {
+    "n": 296,
+    "nominal": 115,
+    "share": 0.3885,
+    "mean_len": 23.6,
+    "broad_m": 168,
+    "broad_m_share": 0.5676,
+    "file": "data/outputs/set2/s4_keep.json"
+   },
+   "J s5 다듬기+BLOCK 뒤": {
+    "n": 296,
+    "nominal": 107,
+    "share": 0.3615,
+    "mean_len": 19.6,
+    "broad_m": 163,
+    "broad_m_share": 0.5507,
+    "file": "data/outputs/set2/s5.json"
+   },
+   "J2 s5 말투 다듬기+BLOCK2 뒤": {
+    "n": 292,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 20.5,
+    "broad_m": 3,
+    "broad_m_share": 0.0103,
+    "file": "data/outputs/set2/J2_s5.json"
+   },
+   "J3 말투 바꾸기 렌즈": {
+    "n": 200,
+    "nominal": 15,
+    "share": 0.075,
+    "mean_len": 25.3,
+    "broad_m": 17,
+    "broad_m_share": 0.085,
+    "file": "data/outputs/set2/J3_tonelens.json"
+   },
+   "J3 s5 처음 쓴 문장(필터 전)": {
+    "n": 320,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 22.5,
+    "broad_m": 2,
+    "broad_m_share": 0.0063,
+    "file": "data/outputs/set2/J3_s5.json"
+   },
+   "J3 필터 뒤": {
+    "n": 274,
+    "nominal": 0,
+    "share": 0.0,
+    "mean_len": 21.8,
+    "broad_m": 2,
+    "broad_m_share": 0.0073,
+    "file": "data/outputs/set2/J3_keep.json"
+   }
+  }
+ }
+}
