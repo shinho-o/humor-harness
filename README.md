@@ -159,7 +159,7 @@ python run/run_cli.py stage --cli "codex exec --full-auto --skip-git-repo-check"
 
 실행기의 동작: 세션이 하나라도 실패하면(출력 없음, JSON 오류, 시간 초과, CLI 실행 실패) 성공한 묶음만 합쳐 저장하고 빠진 id를 알린 뒤 종료 코드 1로 끝난다. 단계마다 `runs/<run>/<저장 이름>/`에 TASK.md, stdout·stderr, CLI 문자열과 모델을 남긴다. `pick`은 고르기 결과가 없거나 범위 밖인 id를 조용히 0번으로 채우지 않고 빼며 종료 코드 1을 낸다(`--fallback-first`를 주면 0번을 쓰고 표시를 남긴다). 필터에는 원래 실행에서 끈 두 옵션 `--skip-short-refs 3`, `--allow-polite`가 있다 ([`structure/common/filters.md`](structure/common/filters.md)). 가짜 CLI로 실패 처리를 시험하려면 `python run/tests/test_run_cli.py`.
 
-잠금 확인: `python data/plan/verify_locks.py`. 원래 잠금 해시는 대부분 Windows 작업 폴더(CRLF)에서 계산했으므로, 스크립트는 파일마다 그대로·LF·CRLF 세 가지 해시를 대어 보고 어느 형태로 맞았는지 찍는다. 그래서 저장소를 LF로 받든 CRLF로 받든 결과가 같다. 지금 판에서는 옮긴 파일 27개(원래 CRLF 24개, 줄바꿈 없는 파일 3개)와 분석 스크립트 잠금 1개(`data/plan/analysis.lock`)가 일치하고, 다른 6개는 잠금 대상 중 공개본에서 고친 파일 3개(`data/README.md`)와 다시 잠그기 전의 이전 판 해시 3개다.
+잠금 확인: `python data/plan/verify_locks.py`. 원래 잠금 해시는 대부분 Windows 작업 폴더(CRLF)에서 계산했으므로, 스크립트는 파일마다 그대로·LF·CRLF 세 가지 해시를 대어 보고 어느 형태로 맞았는지 찍는다. 그래서 저장소를 LF로 받든 CRLF로 받든 결과가 같다. 지금 판에서는 옮긴 파일 27개(원래 CRLF 24개, 줄바꿈 없는 파일 3개)와 분석 스크립트 잠금 1개(`data/plan/analysis.lock`)가 일치하고, 다른 7개는 잠금 대상 중 공개본에서 고친 파일 3개(`data/README.md`), 다시 잠그기 전의 이전 판 해시 3개, 수정 21-4로 바뀌기 전 분석 스크립트 해시 1개다.
 
 ## 분석 스크립트
 
