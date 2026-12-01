@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "이 기록을 인용할 때는 아래 정보를 써 주세요."
+title: "humor-harness: 한국 20대 웃음 구조 실험 기록"
+authors:
+  - family-names: Yoon
+    given-names: Shinhoo
+repository-code: "https://github.com/shinho-o/humor-harness"
+license: MIT
+date-released: 2026-12-02
