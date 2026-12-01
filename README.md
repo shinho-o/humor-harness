@@ -39,7 +39,7 @@ This repository archives a class project at Seoul National University ("AI-based
 
 ![조건 다섯 개 P, K, J, J2, J3가 무엇을 주고 어떤 단계를 거치는지 비교한 표](figures/fig2_conditions.svg)
 
-![말투 변화: 명사형 끝맺음 비율 P 23%, K 20%, J 40%, J2 0%, J3 0%와 평균 길이 P 21.1자, K 15.4자, J 20.8자, J2 18.8자, J3 19.9자](figures/fig3_tone.svg)
+![말투 변화: 명사형 끝맺음 비율, 조건별 최종 P 23%, K 20%, J 40%, J2 0%, J3 0%. J 단계별 뻔한 반응 14%, 렌즈 발상 18.5%, 다리 42.3%, 거르기 41.7%, 다듬기 36.5%](figures/fig3_tone.svg)
 
 ## 왜 했나
 
