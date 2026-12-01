@@ -1,5 +1,7 @@
 {
  "input_rows": 901,
+ "dropped_rows": 0,
+ "dropped_examples": [],
  "excluded_sessions_listed": 0,
  "careless_sessions": [
   "fake001",

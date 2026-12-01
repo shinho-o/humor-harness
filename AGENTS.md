@@ -90,7 +90,7 @@ python run/run_cli.py pick --cands $R/J3_keep.json --choice $R/J3_s6.json --out 
 python run/run_cli.py blind --pick P=$R_P/P_pick.json --pick K=... --pick J3=... --out runs/<날짜>_blind.json --key runs/<날짜>_blind_key.json
 ```
 
-`blind.json`은 조건 이름을 A/B/C로 가린 비교 파일이다. 사람에게는 이것만 보여 준다. 키 파일은 투표가 끝날 때까지 열지 않는다. 결과를 보기 전에 예측과 분석 방법을 적은 파일의 sha256을 잠가 두는 것을 권한다 (`sha256sum plan.md > plan.lock`, 원래 프로젝트의 방식은 `data/plan/` 참고).
+`blind.json`은 조건 이름을 A/B/C로 가린 비교 파일이다. 넣은 조건을 한 번에 다 보여 준다 (원래 유형 테스트의 "다섯 중 셋씩 균형 배치"는 구현돼 있지 않다). 사람에게는 이것만 보여 준다. 키 파일은 투표가 끝날 때까지 열지 않는다. 결과를 보기 전에 예측과 분석 방법을 적은 파일의 sha256을 잠가 두는 것을 권한다 (`sha256sum plan.md > plan.lock`, 원래 프로젝트의 방식은 `data/plan/` 참고).
 
 ## 끝나면
 
