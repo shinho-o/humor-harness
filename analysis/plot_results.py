@@ -72,6 +72,9 @@ def main():
         b += f'<circle cx="{U(d["est"]):.1f}" cy="{y}" r="7" fill="{col}"/>'
         b += t(u1 + 14, y + 5, d["verdict"], 12.5, 700, col)
     b += t(40, H - 18, "점수 = Plackett-Luce log worth(다섯 조건 평균 0). 판정: 95% 구간이 0을 넘지 않으면 \"구분 안 됨\". 사진 40장 고정, 결론은 이 사진들에 대해서까지.", 11.5, 400, MUT)
+    if M["sessions"] < 20:
+        b += f'<rect x="590" y="{H - 62}" width="450" height="26" rx="4" fill="#fff4d6"/>'
+        b += t(600, H - 44, f"세션 {M['sessions']}개: 사람 단위 부트스트랩은 사람이 적으면 구간이 실제보다 좁다. 판정은 참고용.", 11.5, 700, "#9a6700")
     if a.fake:
         b += f'<text x="{W / 2}" y="{H / 2 + 20}" font-size="72" font-weight="700" fill="{BAD}" fill-opacity=".18" text-anchor="middle" transform="rotate(-12 {W / 2} {H / 2})">가짜 응답 예시</text>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}" role="img" '
