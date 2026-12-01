@@ -4,16 +4,43 @@
 
 도구: 구현과 정리는 Claude Code를 활용했고, 제목·댓글을 만든 생성 모델은 Claude Opus(claude-opus-5-5)다.
 
-서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 한 사람(연구자)의 웃음 감각을 여러 단계의 "웃음 구조"로 옮겨 LLM이 짤 제목과 댓글을 쓰게 했고, 그 결과를 블라인드 사람 투표로 검증하려 했다. 이 저장소에는 그 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 그리고 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다.
+서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다.
 
-## 한 장 요약
+## 질문
+
+사람이 웃기는 방식을 단계로 나눠(뻔한 반응 → 여러 렌즈 동시 발상 → 다리 → 말투 → 고르기) LLM에 입히면, 같은 지식을 한 번에 준 것보다 한국 20대가 더 웃기다고 고르는가.
+
+## 방법
+
+- 조건 다섯 개를 같은 사진 40장에 돌렸다: P 기본 지시, K 지식 한 번에, J 다단계, J2 + 말투 층, J3 + 메모 다리·말투 렌즈.
+- 블라인드로 셋씩 보여 주고 "가장 재밌음"과 "가장 별로"를 고르게 한다. Plackett-Luce와 사람 단위 부트스트랩으로 분석한다.
+- 예측, 분석 스크립트, 마감(2026-12-08 23:59, 목표 60세션, 연장 없음)을 응답 전에 sha256으로 잠갔다.
+
+![단계 구조: 뻔한 반응, 렌즈 동시 발상, 다리, 필터, 말투 층, 고르기의 흐름](figures/fig1_pipeline.svg)
+
+## 결과
+
+- **군중 투표:** 12/8 마감 뒤, 잠근 스크립트로 한 번만 분석해 이 자리에 결과 그림을 올린다. "구분 안 됨"이 나와도 그대로 보고한다.
+- **지금까지 확실한 것:** 어색한 말투(명사형 끝맺음)는 다리 단계에서 생겼고(② 19% → ③ 42%), 말투를 따로 다루자 사라졌다(J3 필터 전 0.2%, J2·J3 최종 0%).
+
+![말투 변화: 명사형 끝맺음 비율, 조건별 최종 P 23%, K 20%, J 40%, J2 0%, J3 0%. J 단계별 뻔한 반응 14%, 렌즈 발상 18.5%, 다리 42.3%, 거르기 41.7%, 다듬기 36.5%](figures/fig3_tone.svg)
+
+## 한계
+
+1. 군중 표본이 작고 지인 중심이라, 작은 차이는 "구분 안 됨"으로 나올 수 있다.
+2. J − K에는 구조 말고도 후보 수와 고르기 단계의 차이가 섞여 있다.
+3. 생성은 Claude Opus 한 모델이라 모델 효과와 구조 효과를 아직 나누지 못했다.
+
+---
+
+## 자세한 요약
 
 **연구 질문.** 같은 지식을 주더라도, 웃기는 사람이 떠올리는 방식(뻔한 반응 파악 → 여러 렌즈의 동시 발상 → 연결 → 말투 → 고르기)을 단계로 나눠 주면 LLM의 짤 제목이 한국 20대에게 더 웃기게 읽히는가. 지식의 효과(K − P), 구조의 효과(J − K), 말투 층의 효과(J2 − J), 생각과 말을 나눈 효과(J3 − J2)를 따로 잰다.
 
 **방법.**
 - 조건 다섯 개: P(지시만), K(지식을 한 번에), J(지식을 6단계로), J2(J와 같은 발상에 말투 단계만 교체), J3(다리는 메모만, 말은 마지막에 처음 씀). 모든 단계는 서로 기억을 나누지 않는 분리 세션.
 - 평가: 블라인드 유형 테스트. 사진마다 다섯 조건 중 셋을 균형 있게 보여 주고 "가장 재밌음"과 "가장 별로"를 고르게 한다(best-worst). 분석은 Plackett-Luce, 사람 단위 부트스트랩 95% 구간.
-- 예측·대비·제외 규칙을 응답 전에 적고 sha256으로 잠가 바로 커밋했다. 응답이 들어온 뒤 설계를 바꾸면 "수정 N"으로 덧붙이고 다시 잠갔다 (수정 1~21-3).
+- 예측·대비·제외 규칙을 응답 전에 적고 sha256으로 잠가 바로 커밋했다. 응답이 들어온 뒤 설계를 바꾸면 "수정 N"으로 덧붙이고 다시 잠갔다 (수정 1~21-4).
 - AI 판정은 정답으로 쓰지 않는다. 연구자 본인 응답은 군중 분석에서 뺀다.
 
 **주요 결과 (지금까지).**
@@ -33,13 +60,9 @@
 
 This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and a field trial of AI comments on Instagram failed.
 
-## 그림
-
-![단계 구조: 뻔한 반응, 렌즈 동시 발상, 다리, 필터, 말투 층, 고르기의 흐름](figures/fig1_pipeline.svg)
+## 조건 설계
 
 ![조건 다섯 개 P, K, J, J2, J3가 무엇을 주고 어떤 단계를 거치는지 비교한 표](figures/fig2_conditions.svg)
-
-![말투 변화: 명사형 끝맺음 비율, 조건별 최종 P 23%, K 20%, J 40%, J2 0%, J3 0%. J 단계별 뻔한 반응 14%, 렌즈 발상 18.5%, 다리 42.3%, 거르기 41.7%, 다듬기 36.5%](figures/fig3_tone.svg)
 
 ## 왜 했나
 
@@ -162,6 +185,9 @@ python run/run_cli.py stage --cli "codex exec --full-auto --skip-git-repo-check"
 잠금 확인: `python data/plan/verify_locks.py`. 원래 잠금 해시는 대부분 Windows 작업 폴더(CRLF)에서 계산했으므로, 스크립트는 파일마다 그대로·LF·CRLF 세 가지 해시를 대어 보고 어느 형태로 맞았는지 찍는다. 그래서 저장소를 LF로 받든 CRLF로 받든 결과가 같다. 지금 판에서는 옮긴 파일 27개(원래 CRLF 24개, 줄바꿈 없는 파일 3개)와 분석 스크립트 잠금 1개(`data/plan/analysis.lock`)가 일치하고, 다른 7개는 잠금 대상 중 공개본에서 고친 파일 3개(`data/README.md`), 다시 잠그기 전의 이전 판 해시 3개, 수정 21-4로 바뀌기 전 분석 스크립트 해시 1개다.
 
 ## 분석 스크립트
+
+결과 그림: `python analysis/plot_results.py <결과 json> --out figures/fig0_results.svg` (가짜 응답으로 시험할 때는 `--fake`를 붙이면 "가짜 응답 예시"가 크게 찍힌다).
+
 
 ```
 # 말투: 명사형 끝맺음 비율과 평균 길이 (1차·2차, 조건별 최종 제목과 J 계열 단계 파일)
