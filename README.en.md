@@ -66,6 +66,10 @@ How to read it: this measures **tone only, not funniness**. The y-axis is the sh
 4. The final pick 6 was made by the model, not by people.
 5. 30 of the 40 photos had circulated in Korean caption communities, so the model may have seen the original captions.
 
+## Related work
+
+How each stage relates to prior work (multistep humor generation, idea diversity, incongruity resolution, LLM style), and what is and is not claimed: [`RELATED_WORK.en.md`](RELATED_WORK.en.md).
+
 ## Running it in another language
 
 Nothing in the stage skeleton is Korean-specific. What is Korean-specific is the *content* each stage is fed. To test the structure on your own data (English captions, the New Yorker contest, another culture's memes), keep the left column and replace the right.
