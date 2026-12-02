@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to make AI funny: 7 lessons from the humor harness experiment</title>
+<meta name="description" content="How to make an LLM (ChatGPT, Claude) funnier: what worked and what did not in the humor harness, a staged joke-writing prompt structure (a joke skill for coding agents) tested with blind human votes.">
+<link rel="canonical" href="https://shinho-o.github.io/humor-harness/en/make-ai-funny/">
+<link rel="alternate" hreflang="en" href="https://shinho-o.github.io/humor-harness/en/make-ai-funny/">
+<link rel="alternate" hreflang="ko" href="https://shinho-o.github.io/humor-harness/ai-humor/">
+<meta property="og:title" content="How to make AI funny: 7 lessons from the humor harness">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shinho-o.github.io/humor-harness/en/make-ai-funny/">
+<meta property="og:image" content="https://shinho-o.github.io/humor-harness/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How can you make AI funny?","acceptedAnswer":{"@type":"Answer","text":"In this experiment the only confirmed effect was generating many candidates and picking one. Splitting joke writing into stages reduced cliches and awkward tone, but whether people find the results funnier was not settled because the human vote was too small."}},
+{"@type":"Question","name":"Why are AI jokes so predictable?","acceptedAnswer":{"@type":"Answer","text":"By default LLMs collapse onto the same jokes. Writing down the obvious reactions first and filtering anything close to them reduces cliches."}},
+{"@type":"Question","name":"What is a humor harness or joke harness?","acceptedAnswer":{"@type":"Answer","text":"A prompt structure that splits joke writing into six stages (obvious reactions, isolated parallel lenses, bridge, filter, tone, pick), usable as a skill for coding agents such as Claude Code or Codex."}}
+]}
+</script>
+<style>
+:root{--ink:#1f2328;--mut:#59636e;--line:#d0d7de;--acc:#2457a6;--soft:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 -apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+h1{font-size:31px;line-height:1.25;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;font-size:17px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+p{margin:0 0 10px}
+.note{background:var(--soft);padding:10px 14px;font-size:14.5px;color:var(--mut)}
+a{color:var(--acc)}
+footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<a href="../../ai-humor/" style="float:right;font-size:14px">한국어</a>
+<p style="font-size:14px;margin:0 0 6px"><a href="../">humor harness</a></p>
+<h1>How to make AI funny: 7 lessons from the humor harness experiment</h1>
+<p class="sub">Ask ChatGPT or Claude to "be funny" and you usually get something predictable and stiff. This project tried to give an LLM a joke-writing skill by splitting a funny person's process into stages, then checked it with blind human votes.</p>
+<p class="note">Up front: it is not yet shown that people find the staged captions funnier. The vote closed at 2 sessions. Below, confirmed results and observations are kept apart.</p>
+
+<h2>1. Write down the obvious reactions first</h2>
+<p>LLM humor collapses onto the same answers: in one study, over 90% of 1,008 ChatGPT jokes were variants of the same 25. The first stage lists about eight reactions anyone would have, and later stages drop candidates that overlap with them.</p>
+
+<h2>2. Ideate through lenses that cannot see each other</h2>
+<p>Asking for variety inside one conversation just follows the earlier answers. Each lens (character line, community voice, meme, roast, absurd association, deadpan, nonchalant) runs in a separate session that is given only that lens.</p>
+
+<h2>3. Bridge two ideas at one point</h2>
+<p>Humor arises where two mismatched frames resolve at one point. A separate stage looks for where ideas from two different lenses meet.</p>
+
+<h2>4. Separate the idea from the wording</h2>
+<p>Adding stages made the tone stiffer: summary-like endings rose from 19% to 42% at the bridge stage. When the ideation stages wrote memos only and wording happened for the first time at the last stage, the final rate was 0%. This is the clearest result of the project.</p>
+
+<h2>5. Generate many, then pick</h2>
+<p>Removing layers one at a time on New Yorker Caption Contest data, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points). Principle, culture and audience layers were indistinguishable from zero. Scored by a taste model, not people.</p>
+
+<h2>6. Real examples beat rules</h2>
+<p>Showing captions and comments that actually got laughs captured the voice better than rules about how to be funny.</p>
+
+<h2>7. Do not ask the AI whether it is funny</h2>
+<p>By a GPT-4 judge, Claude captions beat top human captions 54% of the time; human experts preferred them 1.6% of the time. Here AI judgments were reference only; the ground truth was blind human votes.</p>
+
+<h2>Try it</h2>
+<p>The blind test (in Korean): <a href="https://shinho-o.github.io/project2602/type/">pick the funniest and least funny of three captions</a>.</p>
+<p>Stage prompts: <a href="https://github.com/shinho-o/humor-harness/tree/main/structure_en">structure_en/</a> (English translation). How to run: <a href="https://github.com/shinho-o/humor-harness/blob/main/README.en.md">README</a>. Prior work: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a>.</p>
+
+<footer><a href="../">humor harness</a> · Shinhoo Yoon · CC BY 4.0</footer>
+</main>
+</body>
+</html>

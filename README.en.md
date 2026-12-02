@@ -1,6 +1,6 @@
 # humor-harness: a staged humor structure for LLMs, with a pre-registered blind test
 
-[한국어 README](README.md) · [Project page (English)](https://shinho-o.github.io/humor-harness/en/)
+[한국어 README](README.md) · [Project page (English)](https://shinho-o.github.io/humor-harness/en/) · [Try the blind test (Korean)](https://shinho-o.github.io/project2602/type/) · [How to make AI funny](https://shinho-o.github.io/humor-harness/en/make-ai-funny/)
 
 **Status (2026-12-02):** crowd voting closed at 2 sessions, so no verdict between conditions. Kept as an unfinished experiment with its verification procedure intact.
 
@@ -52,7 +52,7 @@ input (photo or scene description)
 ![Crowd vote: 2 sessions, no verdict](figures/fig0_results_en.svg)
 - **Tone (the clearest finding):** awkward nominal endings (a Korean register that reads as "AI summarising") appeared at the bridge stage (19% of lens ideas → 42% of bridge sentences) and disappeared once tone was handled as its own stage (J3: 0.2% before filtering; J2 and J3 final: 0%). Final rates: P 23%, K 20%, J 40%, J2 0%, J3 0%.
 - **New Yorker Caption Contest ablation (English):** removing layers one at a time, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points, 95% CI 4.0–18.7). Principle, culture and audience layers had intervals crossing 0. Scored by a taste model (pairwise accuracy 0.626), not human votes.
-- **Field trial:** five AI comments posted on public Instagram humor accounts were far from the top human comments and were deleted by the researcher.
+- **Instagram comments:** AI comments were also drafted while reading comments on Instagram humor accounts, but they did not fit the Instagram voice, so that part was dropped.
 
 ![Tone change by condition and by J stage](figures/fig3_tone_en.svg)
 

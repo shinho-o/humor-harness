@@ -6,7 +6,7 @@
 
 도구: 구현과 정리는 Claude Code를 활용했고, 제목·댓글을 만든 생성 모델은 Claude Opus(claude-opus-5-5)다.
 
-서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다. 구조 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬로 읽어도 된다. 한 장 소개: https://shinho-o.github.io/humor-harness/
+서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다. 구조 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬로 읽어도 된다. 한 장 소개: https://shinho-o.github.io/humor-harness/ · 직접 해 보기: [나의 유머 유형 테스트](https://shinho-o.github.io/project2602/type/) · [AI 웃기게 만드는 법](https://shinho-o.github.io/humor-harness/ai-humor/)
 
 ## 질문
 
@@ -55,7 +55,7 @@
 - 앞선 한국어 심사 페이지(21명, 370평가)에서 사람 명작 제목의 "웃김" 비율은 12%로 AI 조건들(4~17%)과 구간이 모두 겹쳤다. 한 개씩 절대 평가하는 형식으로는 차이를 잡기 어렵다는 근거로 보고 짝·셋 비교로 바꿨다.
 - AI가 연구자의 판정을 미리 맞힌 비율은 46%(κ = −0.06)였다. 감은 아직 모델로 옮겨지지 않았다.
 
-**한계.** 핵심 비교(다섯 조건 군중 투표)는 2세션에서 마감해 판정 불가다. 파일럿 친구들의 피드백은 "30~40대가 쓴 것 같다", 형식 자체가 "2010년 감성"이었다. 인스타그램 현장 시험에서 AI 댓글 5개는 상위 사람 댓글과 거리가 멀었고 연구자가 모두 지웠다. 모든 생성은 한 모델 계열(Claude)이라 모델 효과와 구조 효과를 나누지 못했다. 응답자는 지인 중심 20대 초중반이다.
+**한계.** 핵심 비교(다섯 조건 군중 투표)는 2세션에서 마감해 판정 불가다. 파일럿 친구들의 피드백은 "30~40대가 쓴 것 같다", 형식 자체가 "2010년 감성"이었다. 인스타그램 유머 계정 댓글을 보며 AI 댓글도 만들어 봤지만 인스타 감성과 맞지 않아 그만뒀다. 모든 생성은 한 모델 계열(Claude)이라 모델 효과와 구조 효과를 나누지 못했다. 응답자는 지인 중심 20대 초중반이다.
 
 **다음에 할 일.** 같은 구조를 다른 모델(GPT, Gemini)로 돌려 모델 효과와 구조 효과를 나누기, 새 라운드로 군중 투표 다시 모으기(이번 결과와 합치지 않는 재현), 말투 층에서 규칙보다 실제 예시를 더 강하게 쓰기, 사전 등록 규칙으로 댓글 겨루기. 자세한 것은 맨 아래 "다음에 해 볼 것".
 
@@ -63,7 +63,7 @@
 
 ## Abstract (English)
 
-This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and a field trial of AI comments on Instagram failed.
+This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and AI comments drafted for Instagram did not fit its voice and were dropped.
 
 ## 군중 투표 결과
 
@@ -156,7 +156,7 @@ AI가 쓴 유머는 매끄럽지만 웃기지 않다는 말을 자주 듣는다.
 - **J2 − J도 말투 단계만의 차이가 아니다.** 5단계 지시문 말고도 말투 예시 파일(커뮤니티 웃음 댓글 100개 → 사람 명작 제목 80개), 정규식 필터(BLOCK → BLOCK2, 명사형·"~한 이유" 차단 추가), 6단계 고르기 지시문("짤 제목", "설명조·AI 말투 감점" 추가)이 함께 바뀌었다.
 - **세션 묶음 수가 조건마다 다르다.** 2차 40장 원래 실행 코드(`tools/gen_set2.py`, `tools/joker_pipeline.py`, `joker_J2.py`, `joker_J3.py`) 기준으로 P는 40장 전체를 세션 1개, K는 20장씩 세션 2개, J 계열의 사진별 단계(1·3·5·6, J3의 메모·쓰기·고르기)는 13~14장씩 세션 3개로 나눴다. J 2단계 렌즈는 렌즈마다 세션 1개(7개)가 40장 전체를, J3 말투 바꾸기 렌즈는 세션 1개가 40장 전체를 봤다. 한 세션이 보는 사진 수가 다르면 사진끼리 서로 영향을 주는 정도도 다르다. 1차 60장의 P(앞선 실험의 기본 지시 조건)와 K는 이 스크립트로 만들지 않았고 묶음 수 기록이 남아 있지 않다.
 - **친구들의 반응이 차가웠다.** 파일럿 피드백은 "30~40대가 지은 것 같다", "AI 같다", 동물 사진에 제목 다는 형식이 "2010년 감성"이라는 것이었다.
-- **현장 시험은 실패했다.** 실험 계정(소개란에 AI 실험 명시)으로 공개 유머 계정 게시물에 AI 댓글 5개를 달았는데, 구조를 거치지 않은 댓글이었고 상위 사람 댓글과 거리가 멀었다. 연구자가 5개를 모두 지웠다. 그 뒤 만든 댓글 구조의 결과도 연구자 판정을 넘지 못했다 ([`sense/03_insta_layer.md`](sense/03_insta_layer.md)).
+- **인스타 댓글은 그만뒀다.** 인스타그램 유머 계정의 댓글을 보며 AI 댓글도 만들어 봤지만 인스타 감성과 맞지 않아 그만뒀다. 그 뒤 만든 댓글 구조의 결과도 연구자 판정을 넘지 못했다 ([`sense/03_insta_layer.md`](sense/03_insta_layer.md)).
 - **군중 표가 적다.** 핵심 비교는 2세션에서 마감해 판정 불가다. 응답자는 지인 중심 20대 초중반이고 남성 쪽으로 쏠려 있다.
 - **한 모델 계열.** 모든 생성과 라벨이 Claude 계열이다. 구조 탓인지 모델 탓인지 나누지 못했다.
 - **AI가 고른다.** 6단계 고르기는 AI가 했다. 사람이 고르면 결과가 달라질 수 있다.
@@ -220,7 +220,7 @@ python analysis/pl_bootstrap.py <응답.csv> --exclude-sessions <연구자 세�
 ## 저장소 구성
 
 ```
-README.md, PORTFOLIO.md, AGENTS.md(CLAUDE.md는 이것을 불러오는 한 줄), LICENSE, CITATION.cff
+README.md, SUMMARY.md, AGENTS.md(CLAUDE.md는 이것을 불러오는 한 줄), LICENSE, CITATION.cff
 sense/       연구자의 웃음 감각, 말투 분석, 인스타 층, 가설 보드, 연구 노트 요약
 structure/   조건별·단계별 지시문 (P, K, J, J2, J3, comment, common)
 examples/    직접 채울 예시 파일의 빈 틀
@@ -239,7 +239,7 @@ figures/     그림 (fig1~fig3)
 
 ## 만든 방식
 
-연구자가 웃음 감각, 구조의 아이디어(병렬 발상, 다리, 생각과 말 나누기, 층마다 말투 처리), 실험 방향과 판정을 맡았다. 코드, 지시문 초안, 문헌 조사 요약, 라벨, 사이트 구현은 AI 도구(Claude Code)로 했다. 자세한 역할 구분은 [`PORTFOLIO.md`](PORTFOLIO.md).
+연구자가 웃음 감각, 구조의 아이디어(병렬 발상, 다리, 생각과 말 나누기, 층마다 말투 처리), 실험 방향과 판정을 맡았다. 코드, 지시문 초안, 문헌 조사 요약, 라벨, 사이트 구현은 AI 도구(Claude Code)로 했다. 자세한 역할 구분은 [`SUMMARY.md`](SUMMARY.md).
 
 ## 다음에 해 볼 것
 

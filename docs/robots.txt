@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shinho-o.github.io/humor-harness/sitemap.xml
