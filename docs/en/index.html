@@ -71,6 +71,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <li><b>What to swap:</b> the stage-1 input (text or a situation instead of a photo), the lens list, and the examples in the tone layer. The other stages stay the same.</li>
 </ul>
 <p>Only captions were checked with human votes; whether other formats get funnier has not been measured yet.</p>
+<p><b>Why the "title academy" format, and why it changed.</b> The project started with "제목학원" (title academy), a long-running Korean internet game of adding one funny line to a photo, because anyone can look and judge without explanation. Testers said it felt "written by someone in their 30s or 40s" and "very 2010". The format itself read as dated to people in their twenties. So the rate-each-caption page (funny / okay / not funny) was stopped and replaced by a type test that shows three captions for one photo and asks for the funniest and the least funny.</p>
 
 <h2>Question</h2>
 <p>If you split the way a funny person thinks into stages (list the obvious reactions, ideate through several isolated lenses at once, bridge two ideas, handle tone, pick one), do people pick the LLM's captions as funnier than when it gets the same knowledge in a single prompt?</p>
@@ -86,7 +87,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <img src="../fig1_pipeline_en.svg" alt="Stage structure: obvious reactions, parallel lenses, bridge, filter, tone layer, pick" loading="lazy">
 <figcaption>The stage structure: 1 obvious reactions → 2 7 to 9 isolated lenses → 3 bridge → filter → 5 tone layer → 6 pick.</figcaption>
 </figure>
-<p><b>Why the lenses look like this.</b> The starting image was synapse-like: many connections lighting up at once. When I say something funny, many thoughts seem to surface together, and when two connect in a funny way, I filter that link and say it. Research describes activation spreading in parallel to related concepts (Collins &amp; Loftus, 1975) and creativity as joining remote associations (Mednick, 1962); neuroimaging finds that generating and evaluating ideas use distinguishable but cooperating systems (Ellamil et al., 2012; Beaty et al., 2016). So several lenses run at once in separate sessions, the bridge finds the funny link, and the filter screens it before wording. This is an engineering analogy, not a brain model.</p>
+<p><b>Why the lenses look like this.</b> The starting image was the brain's wiring: a single neuron connects through synapses to thousands of others, so one signal fans out along many paths at once. When I say something funny, many thoughts seem to surface together, and when two connect in a funny way, I filter that link and say it. Research describes activation spreading in parallel to related concepts (Collins &amp; Loftus, 1975) and creativity as joining remote associations (Mednick, 1962); neuroimaging finds that generating and evaluating ideas use distinguishable but cooperating systems (Ellamil et al., 2012; Beaty et al., 2016). So several lenses run at once in separate sessions, the bridge finds the funny link, and the filter screens it before wording. This is an engineering analogy, not a brain model.</p>
 
 <h2>Results</h2>
 <table>
