@@ -18,7 +18,6 @@ Author: Shinhoo Yoon. Seoul National University class project. Code MIT, documen
 
 ## Repository
 
-- [Related work, verified references](https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md)
 - [GitHub repository](https://github.com/shinho-o/humor-harness)
 - [README (English)](https://github.com/shinho-o/humor-harness/blob/main/README.en.md)
 - [Related work, stage by stage](https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md)
