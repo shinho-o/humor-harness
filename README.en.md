@@ -65,6 +65,7 @@ input (photo or scene description)
 
 ![Crowd vote: 2 sessions, no verdict](figures/fig0_results_en.svg)
 - **Tone (the clearest finding):** awkward nominal endings (a Korean register that reads as "AI summarising") appeared at the bridge stage (19% of lens ideas → 42% of bridge sentences) and disappeared once tone was handled as its own stage (J3: 0.2% before filtering; J2 and J3 final: 0%). Final rates: P 23%, K 20%, J 40%, J2 0%, J3 0%.
+- **Rerun on GPT (2026-12-03, 20 photos, pre-registered in `data/plan/gpt_replication.md`):** the same structure run on GPT (Codex CLI, gpt-6.2-sol). Nominal endings in final captions: P 7, K 2, J 1, J2 0, J3 0 (of 20). Claude had J 6 on the same photos; GPT's J had only 1, so by the locked rule the main prediction is "not decidable: no problem arose in J". The rise at the bridge stage (9.9% → 20.6%) and J3 at 0–1 did replicate. Funniness was not measured.
 - **New Yorker Caption Contest ablation (English):** removing layers one at a time, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points, 95% CI 4.0–18.7). Principle, culture and audience layers had intervals crossing 0. Scored by a taste model (pairwise accuracy 0.626), not human votes.
 - **Instagram comments:** AI comments were also drafted while reading comments on Instagram humor accounts, but they did not fit the Instagram voice, so that part was dropped.
 
