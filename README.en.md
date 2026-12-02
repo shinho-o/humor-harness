@@ -56,6 +56,8 @@ input (photo or scene description)
 
 ![Tone change by condition and by J stage](figures/fig3_tone_en.svg)
 
+How to read it: this measures **tone only, not funniness**. The y-axis is the share of captions ending in a Korean nominal form (~임, ~함, ~됨, ~음, ~중; roughly like writing "commute: refused" instead of something a person would say). Such endings read like an AI summarising the scene rather than a person reacting, so they were used as a marker of awkward tone. (a) shows final captions per condition; (b) shows the same share at each stage inside J. It jumps at stage 3 (bridge) and is 0% in J2 and J3, which handle tone as a separate stage.
+
 ## Limitations
 
 1. Only 2 crowd sessions (friends), so the five conditions cannot be ranked.
