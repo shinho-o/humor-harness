@@ -40,13 +40,14 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p style="font-size:14px;margin:0 0 6px"><a href="../">humor harness</a></p>
 <h1>How to make AI funny: 7 lessons from the humor harness experiment</h1>
 <p class="sub">Ask ChatGPT or Claude to "be funny" and you usually get something predictable and stiff. This project tried to give an LLM a joke-writing skill by splitting a funny person's process into stages, then checked it with blind human votes.</p>
-<p class="note">Up front: it is not yet shown that people find the staged captions funnier. The vote closed at 2 sessions. Below, confirmed results and observations are kept apart.</p>
+<p class="note">Up front: it is not yet shown that people find the staged captions funnier. The vote closed at 2 sessions. Still, it sometimes produced genuinely funny captions, and to the researcher it was clearly better than just asking "be funny" without the structure. That judgment is one person's, not confirmed by a crowd vote. Below, confirmed results and observations are kept apart.</p>
 
 <h2>1. Write down the obvious reactions first</h2>
 <p>LLM humor collapses onto the same answers: in one study, over 90% of 1,008 ChatGPT jokes were variants of the same 25. The first stage lists about eight reactions anyone would have, and later stages drop candidates that overlap with them.</p>
 
 <h2>2. Ideate through lenses that cannot see each other</h2>
 <p>Asking for variety inside one conversation just follows the earlier answers. Each lens (character line, community voice, meme, roast, absurd association, deadpan, nonchalant) runs in a separate session that is given only that lens.</p>
+<p>The starting image was synapse-like: many connections lighting up at once. When I say something funny, many thoughts seem to surface together, and when two connect in a funny way, I filter that link and say it. Research describes activation spreading in parallel to related concepts (Collins &amp; Loftus, 1975) and creativity as joining remote associations (Mednick, 1962); neuroimaging finds that generating and evaluating ideas use distinguishable but cooperating systems (Ellamil et al., 2012; Beaty et al., 2016). So several lenses run at once in separate sessions, the bridge finds the funny link, and the filter screens it before wording. This is an engineering analogy, not a brain model.</p>
 
 <h2>3. Bridge two ideas at one point</h2>
 <p>Humor arises where two mismatched frames resolve at one point. A separate stage looks for where ideas from two different lenses meet.</p>
@@ -82,6 +83,13 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <li>Tikhonov, A., &amp; Shtykovskiy, P. (2024). Humor Mechanics: Advancing Humor Generation with Multistep Reasoning. ICCC 2024. <a href="https://arxiv.org/abs/2405.07280">arXiv</a><br>Multistep generation cut "heard it before" jokes from 27% to 18%, but the funniness gain was weak: stages reduce cliches without guaranteeing laughs, as here.</li>
 <li>Dubey, S. (2025). HumorPlanSearch: Structured Planning and HuCoT for Contextual AI Humor. <a href="https://arxiv.org/abs/2508.11429">arXiv</a><br>A human pilot found jokes from a generic step template "dry", matching the stiffer tone seen here.</li>
 <li>Šuppa, M., et al. (2026). RAGthoven at SemEval-2026 Task 1: A Multi-Stage Pipeline Walks Into a Benchmark and Barely Clears the Bar. <a href="https://arxiv.org/abs/2607.13189">arXiv</a><br>A four-stage pipeline tied with a simple baseline: more stages alone are not enough.</li>
+</ul>
+<p style="font-size:14.5px;color:#59636e">Where the lenses came from</p>
+<ul style="font-size:14.5px">
+<li>Collins, A. M., &amp; Loftus, E. F. (1975). A spreading-activation theory of semantic processing. <i>Psychological Review</i>, 82(6), 407–428. <a href="https://doi.org/10.1037/0033-295X.82.6.407">doi</a></li>
+<li>Mednick, S. A. (1962). The associative basis of the creative process. <i>Psychological Review</i>, 69(3), 220–232. <a href="https://doi.org/10.1037/h0048850">doi</a></li>
+<li>Ellamil, M., et al. (2012). Evaluative and generative modes of thought during the creative process. <i>NeuroImage</i>, 59(2), 1783–1794. <a href="https://doi.org/10.1016/j.neuroimage.2011.08.008">doi</a></li>
+<li>Beaty, R. E., et al. (2016). Creative cognition and brain network dynamics. <i>Trends in Cognitive Sciences</i>, 20(2), 87–95. <a href="https://doi.org/10.1016/j.tics.2015.10.004">doi</a></li>
 </ul>
 <p style="font-size:14.5px">All 16 references, stage by stage: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a></p>
 

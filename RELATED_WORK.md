@@ -32,6 +32,19 @@
 - **Dubey (2025)**, HumorPlanSearch: Structured Planning and HuCoT for Contextual AI Humor. https://arxiv.org/abs/2508.11429
   전략을 먼저 계획해 탐색하고 단계 틀로 쓰며, 임베딩 유사도로 비슷한 농담을 지운다. 점수는 AI 판정이고, 사람 예비 조사에서 일반 단계 틀이 "건조하다"는 평을 받았다. 단계를 늘리면 반듯하고 건조해진다는 관찰은 이 프로젝트의 말투 문제(J의 명사형 40%)와 같다.
 
+렌즈의 착안점(동시에 퍼지는 연상, 떠올리기와 거르기):
+- **Collins & Loftus (1975)**, A spreading-activation theory of semantic processing. *Psychological Review* 82(6), 407–428. https://doi.org/10.1037/0033-295X.82.6.407
+  개념 하나가 떠오르면 활성화가 연결된 개념들로 동시에 퍼지고 거리에 따라 약해진다.
+- **Mednick (1962)**, The associative basis of the creative process. *Psychological Review* 69(3), 220–232. https://doi.org/10.1037/h0048850
+  창의적 생각은 연상 요소를 새롭고 쓸모 있게 묶는 것이고, 요소가 멀수록 더 창의적이다.
+- **Ellamil 외 (2012)**, Evaluative and generative modes of thought during the creative process. *NeuroImage* 59(2), 1783–1794. https://doi.org/10.1016/j.neuroimage.2011.08.008
+- **Beaty, Benedek, Silvia, Schacter (2016)**, Creative cognition and brain network dynamics. *Trends in Cognitive Sciences* 20(2), 87–95. https://doi.org/10.1016/j.tics.2015.10.004
+  기본 모드 네트워크는 후보 아이디어를 떠올리고 실행 제어 네트워크는 평가한다. 둘은 순서대로가 아니라 함께 일한다.
+- **Amir & Biederman (2016)**, The neural correlates of humor creativity. *Frontiers in Human Neuroscience* 10, 597. https://doi.org/10.3389/fnhum.2016.00597
+  뉴요커 만화에 캡션을 쓴 코미디언은 경력이 많을수록 저절로 떠오른 연상에 더 기댔다. 다만 표본이 작고, 평가자는 집단 간 웃김 차이를 구분하지 못했다.
+- **Coulson & Kutas (2001)**, Getting it: human event-related brain response to jokes in good and poor comprehenders. *Neuroscience Letters* 316(2), 71–74. https://doi.org/10.1016/S0304-3940(01)02387-4
+  농담을 이해할 때 틀을 바꾸는 반응이 보이지만, 깔끔한 두 단계 모형과는 들어맞지 않는다. 단계 구조를 뇌의 순서라고 말하지 않는 이유다.
+
 ### 3 다리: 두 틀이 한 점에서 만나기
 - **Suls (1972)**, A Two-Stage Model for the Appreciation of Jokes and Cartoons: An Information-Processing Analysis. In Goldstein & McGhee (Eds.), *The Psychology of Humor*, Academic Press, pp. 81–100. DOI 10.1016/b978-0-12-288950-9.50010-9
   어긋남을 알아채고(1단계) 그 어긋남을 말이 되게 하는 규칙을 찾을 때(2단계) 웃음이 난다. 다리 단계는 이 "해소가 일어나는 한 점"을 찾는 작업이다.

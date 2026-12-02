@@ -45,6 +45,8 @@ input (photo or scene description)
   6 pick           one per input (top three for comments)
 ```
 
+**Why the lenses look like this.** The starting image was synapse-like: many connections lighting up at once. When I see something and say something funny, it feels as if many thoughts surface together, and when two of them connect in a way that seems funny, I filter that link and then say it. This is consistent with work showing that activation spreads in parallel through semantic memory to many related concepts (Collins & Loftus, 1975), and that creative ideas come from combining remote associations (Mednick, 1962). Neuroimaging finds that generating and evaluating ideas recruit distinguishable but cooperating systems (Ellamil et al., 2012; Beaty et al., 2016), and experienced comedians writing cartoon captions relied more on spontaneous associations than on deliberate search (Amir & Biederman, 2016). So several lenses run at once in separate sessions (parallel activation), the bridge looks for the funny link, and the filter screens it before wording. This is an engineering analogy, not a model of neurons or the brain, and in the brain generation and evaluation are not cleanly sequential (Coulson & Kutas, 2001). Whether it makes captions funnier is a question only the human votes can answer.
+
 ## Results
 
 - **Crowd vote:** closed at 2 sessions (30 items). The locked analysis was run once; with 2 people the person-level bootstrap is meaningless, so the figure shows "insufficient sample" instead of verdicts. Output: [`data/results_htype2.json`](data/results_htype2.json).
