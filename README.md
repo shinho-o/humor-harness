@@ -1,5 +1,7 @@
 # humor-harness (유머 하네스): 한국 20대 웃음 구조 실험 기록
 
+[English README](README.en.md)
+
 상태: 2026-12-02 군중 2세션에서 응답 마감, 판정 불가. 검증 절차를 갖춘 미완 실험으로 보존한다
 
 도구: 구현과 정리는 Claude Code를 활용했고, 제목·댓글을 만든 생성 모델은 Claude Opus(claude-opus-5-5)다.
