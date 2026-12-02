@@ -2,11 +2,15 @@
 
 [English README](README.en.md)
 
-상태: 2026-12-02 군중 2세션에서 응답 마감, 판정 불가. 검증 절차를 갖춘 미완 실험으로 보존한다
+**가정:** 웃기는 사람이 떠올리는 순서(뻔한 반응 파악 → 여러 렌즈로 동시에 떠올리기 → 두 생각 잇기 → 말투 → 고르기)를 단계별로 LLM에 입히면, 같은 지식을 한 번에 준 것보다 한국 20대가 더 웃기다고 고를 것이다.
+**측정:** 같은 사진에 다섯 조건을 돌려 조건 이름을 가린 셋 중 고르기(best-worst) 투표로 비교하려 했다.
+**결과:** 군중 응답이 2세션에서 끝나 표본이 부족했고, 이 구조가 기본 지시보다 나은지는 확인하지 못했다(판정 불가).
 
-도구: 구현과 정리는 Claude Code를 활용했고, 제목·댓글을 만든 생성 모델은 Claude Opus(claude-opus-5-5)다.
+**재현 주의:** 생성에 쓴 실제 사람 예시(커뮤니티 댓글, 잘 알려진 짤 제목)와 사진은 저작권과 개인정보 때문에 공개하지 않는다. 그래서 이 저장소만으로는 같은 결과를 그대로 재현할 수 없고, 예시와 사진을 직접 넣어 돌려야 한다.
 
-서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다. 구조 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬로 읽어도 된다. 한 장 소개: https://shinho-o.github.io/humor-harness/ · 직접 해 보기: [나의 유머 유형 테스트](https://shinho-o.github.io/project2602/type/) · [AI 웃기게 만드는 법](https://shinho-o.github.io/humor-harness/ai-humor/)
+서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 미리 잠근 분석 계획과 그 변경 기록, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다. 한 장 소개: https://shinho-o.github.io/humor-harness/ · 직접 해 보기: [나의 유머 유형 테스트](https://shinho-o.github.io/project2602/type/) · [AI 웃기게 만드는 법](https://shinho-o.github.io/humor-harness/ai-humor/)
+
+구현은 Claude Code로 했고, 제목·댓글 생성 모델은 Claude Opus(claude-opus-5-5)다.
 
 ## 짤 제목은 시험대일 뿐이다
 
@@ -26,9 +30,9 @@
 
 ## 방법
 
-- 조건 다섯 개를 같은 사진 40장에 돌렸다: P 기본 지시, K 지식 한 번에, J 다단계, J2 + 말투 층, J3 + 메모 다리·말투 렌즈.
+- 조건 다섯 개를 같은 사진 40장에 돌렸다: P 기본 지시, K 지식 한 번에, J 단계별, J2 + 말투 층, J3 + 메모 다리·말투 렌즈.
 - 블라인드로 셋씩 보여 주고 "가장 재밌음"과 "가장 별로"를 고르게 한다. Plackett-Luce와 사람 단위 부트스트랩으로 분석한다.
-- 예측, 분석 스크립트, 마감 규칙을 응답 전에 sha256으로 잠갔다. 마감은 처음에 2026-12-08 23:59(목표 60세션)로 잠갔다가, 결과를 보기 전에 2026-12-02 03:01로 앞당겨 다시 잠갔다(수정 21-5).
+- 예측, 분석 스크립트, 마감 규칙을 응답 전에 sha256으로 잠그고, 이후 바꾼 것은 변경 기록으로 남겼다. 마감은 처음에 2026-12-08 23:59(목표 60세션)로 잠갔다가, 결과를 보기 전에 2026-12-02 03:01로 앞당겨 다시 잠갔다(수정 21-5).
 
 ![단계 구조: 뻔한 반응, 렌즈 동시 발상, 다리, 필터, 말투 층, 고르기의 흐름](figures/fig1_pipeline.svg)
 
@@ -36,7 +40,7 @@
 
 - **군중 투표: 2세션(30문항)에서 마감, 판정 불가.** 잠근 분석은 한 번 돌렸고 결과는 [아래 "군중 투표 결과"](#군중-투표-결과)에 있다.
 
-- **지금까지 확실한 것:** 어색한 말투(명사형 끝맺음)는 다리 단계에서 생겼고(2단계 19% → 3단계 42%), 말투를 따로 다루자 사라졌다(J3 필터 전 0.2%, J2·J3 최종 0%).
+- **파이프라인 디버깅 기록 (말투):** 발견이라기보다 이 구조가 만든 문제를 고친 기록이다. 어색한 말투(명사형 끝맺음)는 이 구조의 다리 단계에서 생겼고(2단계 19% → 3단계 42%), 말투를 따로 다루게 고치자 사라졌다(J3 필터 전 0.2%, J2·J3 최종 0%).
 
 - **GPT로 다시 돌려 보기 (2026-12-03, 사진 20장, 사전 잠금 `data/plan/gpt_replication.md`):** 같은 구조를 GPT(Codex CLI, gpt-6.2-sol)로 돌렸다. 명사형 끝맺음은 P 7, K 2, J 1, J2 0, J3 0 (20장 중)이었다. 같은 20장에서 Claude는 J 6이었는데 GPT의 J는 1이라, 잠근 규칙대로 주 예측은 "J에서 문제가 생기지 않아 판정 불가"다. 다리 단계에서 명사형이 느는 현상(② 9.9% → ③ 20.6%)과 J3가 0~1인 것은 GPT에서도 같았다. 웃김은 재지 않았다.
 
@@ -48,7 +52,14 @@
 
 1. 군중 응답이 2세션(지인)뿐이라 다섯 조건의 우열은 판정할 수 없다. 분석 절차는 끝까지 잠근 대로 돌렸다.
 2. J − K에는 구조 말고도 후보 수와 고르기 단계의 차이가 섞여 있다.
-3. 생성은 Claude Opus 한 모델이라 모델 효과와 구조 효과를 아직 나누지 못했다.
+3. 생성은 Claude Opus 한 모델이라 모델 효과와 구조 효과를 아직 나누지 못했다. GPT로 사진 20장만 다시 돌려 봤다.
+
+## 써 보기
+
+`structure/` 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬로 읽어도 된다. 실행 순서는 [`AGENTS.md`](AGENTS.md).
+
+- 조건 중에서는 **J3**(다리는 메모만, 말은 마지막에 처음 쓰기)를 권한다. 말투 문제가 가장 적었던 마지막 구조다. 더 웃기다는 것은 확인하지 못했다.
+- 렌즈 목록(`structure/common/lenses.md`)과 말투 층의 예시 파일은 연구자 한 사람과 예전 제목학원 명작에 맞춰져 있다. 쓰려는 대상(나이, 커뮤니티, 언어)의 실제 문장으로 바꿔 넣어야 한다.
 
 ---
 
@@ -63,7 +74,7 @@
 - AI 판정은 정답으로 쓰지 않는다. 연구자 본인 응답은 군중 분석에서 뺀다.
 
 **주요 결과 (지금까지).**
-- 어색한 말투(명사형 끝맺음 ~임/~함/~중 등)는 **다리 단계에서 생겼고, 말투를 따로 다루자 사라졌다.** J 안에서 2단계 렌즈 발상 19% → 3단계 다리 문장 42%로 뛰었고, 다리를 메모로만 남기고 말은 마지막에 처음 쓰게 한 J3는 필터 전에도 480개 중 1개(0.2%)였다. J2·J3 최종 제목은 0%. J 최종 40%는 P 23%·K 20%보다 높지만 n=60에서 경계선 차이다(z≈2) (1차 사진 60장, 정의와 계산은 `analysis/tone_stats.py`).
+- (파이프라인 디버깅 기록) 어색한 말투(명사형 끝맺음 ~임/~함/~중 등)는 **이 구조의 다리 단계에서 생겼고, 말투를 따로 다루게 고치자 사라졌다.** J 안에서 2단계 렌즈 발상 19% → 3단계 다리 문장 42%로 뛰었고, 다리를 메모로만 남기고 말은 마지막에 처음 쓰게 한 J3는 필터 전에도 480개 중 1개(0.2%)였다. J2·J3 최종 제목은 0%. J 최종 40%는 P 23%·K 20%보다 높지만 n=60에서 경계선 차이다(z≈2) (1차 사진 60장, 정의와 계산은 `analysis/tone_stats.py`).
 - 연구자 본인 테스트(30문항, 군중 분석 제외)에서 J는 20번 중 13번 "가장 별로", 17번 "말투 어색"이었다. J2·J3의 어색 표시는 3번, 1번.
 - 영어 뉴요커 캡션으로 층을 하나씩 빼 본 실험에서 확인된 효과는 "후보를 많이 만들고 고르기"뿐이었다 (+11.4 백분위, 95% 구간 4.0~18.7). 원리·문화·청중 층은 구간이 0을 넘었다. 채점은 사람 투표가 아니라 군중 취향을 63% 맞히는 모델(짝 정확도 0.626) 기준이다.
 - 앞선 한국어 심사 페이지(21명, 370평가)에서 잘 알려진 짤 제목(사람이 쓴 것)의 "웃김" 비율은 12%로 AI 조건들(4~17%)과 구간이 모두 겹쳤다. 한 개씩 절대 평가하는 형식으로는 차이를 잡기 어렵다는 근거로 보고 짝·셋 비교로 바꿨다.
@@ -71,13 +82,13 @@
 
 **한계.** 핵심 비교(다섯 조건 군중 투표)는 2세션에서 마감해 판정 불가다. 파일럿 친구들의 피드백은 "30~40대가 쓴 것 같다", 형식 자체가 "2010년 감성"이었다. 인스타그램 유머 계정 댓글을 보며 AI 댓글도 만들어 봤지만 인스타 감성과 맞지 않아 그만뒀다. 모든 생성은 한 모델 계열(Claude)이라 모델 효과와 구조 효과를 나누지 못했다. 응답자는 지인 중심 20대 초중반이다.
 
-**다음에 할 일.** 같은 구조를 다른 모델(GPT, Gemini)로 돌려 모델 효과와 구조 효과를 나누기, 새 라운드로 군중 투표 다시 모으기(이번 결과와 합치지 않는 재현), 말투 층에서 규칙보다 실제 예시를 더 강하게 쓰기, 사전 등록 규칙으로 댓글 겨루기. 자세한 것은 맨 아래 "다음에 해 볼 것".
+**이어서 할 사람에게.** 맨 아래 "이어서 할 사람에게"에 세 가지를 적었다.
 
-**보여 줄 수 있는 것.** sha256 사전 등록을 쓴 실험 설계, 블라인드 사람 평가, Plackett-Luce와 best-worst 설계, 여러 단계 LLM 파이프라인 설계와 조건 비교(P vs K vs J vs J2 vs J3), 데이터 수집 윤리(원문 비공개, 개인정보 미저장), 실제로 응답을 받는 평가 사이트 배포(GitHub Pages + Google Apps Script + 시트).
+**보여 줄 수 있는 것.** sha256 사전 잠금과 변경 기록을 쓴 실험 설계, 블라인드 사람 평가, Plackett-Luce와 best-worst 설계, 여러 단계 LLM 파이프라인 설계와 조건 비교(P vs K vs J vs J2 vs J3), 데이터 수집 윤리(원문 비공개, 개인정보 미저장), 실제로 응답을 받는 평가 사이트 배포(GitHub Pages + Google Apps Script + 시트).
 
 ## Abstract (English)
 
-This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. So far the tone layer was the clearest finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and AI comments drafted for Instagram did not fit its voice and were dropped.
+This repository archives a class project at Seoul National University ("AI-based Startup Methodology") that asked whether a multi-stage "humor structure" makes an LLM write funnier Korean meme captions for people in their twenties. The structure encodes one person's sense of humor: list the obvious reactions, generate ideas in parallel through 7 to 9 isolated "lenses", bridge two ideas at one shared point, apply a tone layer, then pick one. Five conditions were compared on the same photos: P (plain instruction), K (same knowledge in one prompt), J (staged), J2 (J with a replaced tone stage) and J3 (memo-only bridges, wording written last). Predictions and analysis plans were locked with sha256 before any votes and committed immediately. Evaluation is a blind best-worst test analysed with Plackett-Luce. A pipeline debugging note rather than a finding: nominal sentence endings reached 40% of J's final captions (P 23%, K 20%), appeared at the bridge stage (19% of lens ideas, 42% of bridge sentences), and fell to 0% in J2 and J3. Crowd votes are still too few for a conclusion, all generation used one model family, and AI comments drafted for Instagram did not fit its voice and were dropped.
 
 ## 군중 투표 결과
 
@@ -253,12 +264,12 @@ figures/     그림 (fig1~fig3)
 
 비슷한 주제를 연구하다 이 기록이 도움이 됐다면 아래처럼 인용해 주세요. GitHub 오른쪽의 "Cite this repository"([`CITATION.cff`](CITATION.cff))에서도 복사할 수 있다.
 
-> Yoon, S. (2026). *humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test* [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness
+> Yoon, S. (2026). *humor-harness: A staged prompt structure for humor generation in LLMs, with a blind human test* [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness
 
 ```bibtex
 @misc{yoon2026humorharness,
   author = {Yoon, Shinhoo},
-  title  = {humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test},
+  title  = {humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Blind Human Test},
   year   = {2026},
   howpublished = {\url{https://github.com/shinho-o/humor-harness}},
   note   = {Seoul National University class project}
@@ -271,14 +282,12 @@ figures/     그림 (fig1~fig3)
 
 ## 만든 방식
 
-연구자가 웃음 감각, 구조의 아이디어(병렬 발상, 다리, 생각과 말 나누기, 층마다 말투 처리), 실험 방향과 판정을 맡았다. 코드, 지시문 초안, 문헌 조사 요약, 라벨, 사이트 구현은 AI 도구(Claude Code)로 했다. 자세한 역할 구분은 [`SUMMARY.md`](SUMMARY.md).
+연구자가 정한 것: 웃음 감각의 기준(무엇이 웃기고 무엇이 AI 티인지), 구조의 아이디어(뻔한 반응 먼저, 렌즈 병렬 발상, 다리, 생각과 말 나누기), 절대 평가에서 셋 중 고르기로 바꾼 결정, 다섯 조건 설계, 사진 최종 선정, 응답 마감 결정. 구현은 Claude Code로 했다.
 
-## 다음에 해 볼 것
+## 이어서 할 사람에게
 
-- **다른 모델로 같은 구조.** GPT, Gemini 등으로 P·K·J·J2·J3를 똑같이 돌려 모델 효과와 구조 효과를 나눈다. `run_cli.py`는 이것을 위해 CLI를 바꿔 끼울 수 있게 만들었다.
-- **새 라운드로 군중 표 다시 모으기.** 같은 잠근 스크립트로 별도 라운드(재현)로 돌리고 이번 2세션 결과와 합치지 않는다. 잠근 대비 네 개(K − P, J − K, J2 − J, J3 − J2)에 결론을 내릴 만큼.
-- **말투 층에서 규칙보다 예시.** 입력과 비슷한 실제 사람 문장을 찾아 예시로 넣고, 규칙은 AI 티 끝맺음 차단 정도로 줄인다. 같은 내용에 말투만 바꾼 비교로 "말투가 웃음을 깎는가"를 따로 잰다.
-- **댓글 겨루기.** 사전 등록한 규칙(조건, 게시물 고르는 법, 좋아요 확인 시점, 윤리 기준)으로 댓글 구조를 사람 댓글과 겨룬다. 남의 게시물에 다는 방식이 아니라 참여자가 동의한 공간에서.
-- **사람이 고르기.** 6단계 고르기를 AI 대신 사람(연구자가 아닌)에게 맡긴 조건.
+1. **분석은 바로 돌릴 수 있다.** 군중 응답이 60세션쯤 모이면 잠근 스크립트 `analysis/pl_bootstrap.py`에 시트 CSV만 넣어 돌리면 된다(사용법은 위 "분석 스크립트"). 이번 2세션과 합치지 말고 새 라운드로 다룬다.
+2. **후보 수를 맞춘 K 조건이 빠져 있다.** J는 후보를 많이 만들고 고르지만 K는 그렇지 않아서, J − K에는 구조의 효과와 "많이 만들고 고르기"의 효과가 섞여 있다. 뉴요커 캡션 실험에서 확인된 효과가 바로 이것 하나였다. K가 J와 같은 수의 후보를 만들고 고르는 조건을 더해야 구조만의 효과를 볼 수 있다.
+3. **렌즈와 말투 예시를 20대 것으로 갈아야 한다.** 파일럿에서 "30~40대가 쓴 것 같다", "2010년 감성"이라는 말을 들었다. 렌즈와 말투 층 예시가 연구자 한 사람과 예전 제목학원 명작에 기대고 있어서다. 지금 20대가 실제로 쓰는 문장으로 바꿔야 한다.
 
 추신. 누군가에겐 매우 재밌고 웃긴 게 될 수 있습니다. 그 누군가를 아직 못 찾았을 뿐입니다.

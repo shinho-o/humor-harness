@@ -1,6 +1,6 @@
 # humor harness (유머 하네스)
 
-> A staged prompt structure that tries to make an LLM write funnier one-line photo captions (Korean "meme titles" for people in their twenties), tested with pre-registered (sha256-locked) blind best-worst human votes. Also usable as a joke-writing skill for coding agents such as Claude Code or Codex. Korean name: 유머 하네스. Also described as a joke harness, humor skill, 웃음 스킬, 조크 스킬.
+> A staged prompt structure that tries to make an LLM write funnier one-line photo captions (Korean "meme titles" for people in their twenties), tested with blind best-worst human votes (analysis plan sha256-locked in advance, with a change log). Also usable as a joke-writing skill for coding agents such as Claude Code or Codex. Korean name: 유머 하네스. Also described as a joke harness, humor skill, 웃음 스킬, 조크 스킬.
 
 Status (2026-12-02): the crowd vote closed at 2 sessions, so there is no verdict on whether the structure is funnier. The clearest result is about tone: separating the idea (memo) from the wording (written last) removed awkward summary-like Korean endings (J 40% → J2/J3 0%). On New Yorker Caption Contest data, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points, scored by a taste model, not people).
 
@@ -8,7 +8,7 @@ The six stages: 1 list obvious reactions (to avoid them) → 2 ideate through 7�
 
 Captions were only the test bench: the same pipeline applies to other one-line humor (a comment version exists in structure/comment/; group-chat quips, ad copy, meme text). Only captions were checked with human votes.
 
-Cite as: Yoon, S. (2026). humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test. https://github.com/shinho-o/humor-harness
+Cite as: Yoon, S. (2026). humor-harness: A staged prompt structure for humor generation in LLMs, with a blind human test. https://github.com/shinho-o/humor-harness
 
 Author: Shinhoo Yoon. Seoul National University class project. Code MIT, documents and data CC BY 4.0.
 

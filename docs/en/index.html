@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>humor harness: a staged humor structure for LLMs, tested blind</title>
-<meta name="description" content="humor harness: a multi-stage prompt structure that tries to make LLMs write funnier one-line photo captions, with a pre-registered (sha256) blind best-worst evaluation and a guide to rerun it in other languages.">
+<meta name="description" content="humor harness: a multi-stage prompt structure that tries to make LLMs write funnier one-line photo captions, with a blind best-worst evaluation and a guide to rerun it in other languages.">
 <link rel="canonical" href="https://shinho-o.github.io/humor-harness/en/">
 <link rel="alternate" hreflang="ko" href="https://shinho-o.github.io/humor-harness/">
 <link rel="alternate" hreflang="en" href="https://shinho-o.github.io/humor-harness/en/">
 <link rel="alternate" hreflang="x-default" href="https://shinho-o.github.io/humor-harness/en/">
 <meta property="og:title" content="humor harness">
-<meta property="og:description" content="A staged humor structure for LLMs, with a pre-registered blind test">
+<meta property="og:description" content="A staged humor structure for LLMs, with a blind human test">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shinho-o.github.io/humor-harness/en/">
 <meta property="og:image" content="https://shinho-o.github.io/humor-harness/social.png">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shinho-o.github.io/humor-harness/social.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"humor-harness","alternateName":["humor harness","joke harness","humor skill","유머 하네스"],"description":"A multi-stage prompt structure for LLM humor generation (Korean photo captions), with a pre-registered blind best-worst evaluation","codeRepository":"https://github.com/shinho-o/humor-harness","author":{"@type":"Person","name":"Shinhoo Yoon"},"inLanguage":["en","ko"],"keywords":"computational humor, humor generation, LLM, prompt engineering, human evaluation, pre-registration, Plackett-Luce, best-worst scaling","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"humor-harness","alternateName":["humor harness","joke harness","humor skill","유머 하네스"],"description":"A multi-stage prompt structure for LLM humor generation (Korean photo captions), with a blind best-worst evaluation","codeRepository":"https://github.com/shinho-o/humor-harness","author":{"@type":"Person","name":"Shinhoo Yoon"},"inLanguage":["en","ko"],"keywords":"computational humor, humor generation, LLM, prompt engineering, human evaluation, Plackett-Luce, best-worst scaling","license":"https://opensource.org/licenses/MIT"}
 </script>
 <style>
 :root{--ink:#1f2328;--mut:#59636e;--line:#d0d7de;--acc:#2457a6;--soft:#f6f8fa}
@@ -45,7 +45,7 @@ th{background:var(--soft)}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
 </style>
-<meta name="citation_title" content="humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test">
+<meta name="citation_title" content="humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Blind Human Test">
 <meta name="citation_author" content="Yoon, Shinhoo">
 <meta name="citation_publication_date" content="2026/12/02">
 <meta name="citation_public_url" content="https://github.com/shinho-o/humor-harness">
@@ -54,8 +54,8 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <main>
 <a class="lang" href="../">한국어</a>
 <h1>humor harness</h1>
-<p class="sub">A staged prompt structure that tries to make an LLM write funnier one-line photo captions, tested with pre-registered blind human votes.</p>
-<p class="status">Status (2026-12-02): crowd voting closed at 2 sessions, so there is no verdict between conditions. Published as an unfinished experiment with its verification procedure intact.</p>
+<p class="sub">The hypothesis: giving an LLM a funny person's order of thinking, stage by stage, makes Korean twenty-somethings pick its captions as funnier. Five conditions on the same photos were to be compared in a blind vote. The vote ended at 2 sessions, too few to decide, so whether the structure beats a plain prompt was not established.</p>
+<p class="status">Reproduction caveat: the real human examples and the photos used in generation are not published (copyright, privacy), so the results cannot be reproduced exactly.</p>
 <p>
 <a class="btn" href="https://github.com/shinho-o/humor-harness">View on GitHub</a>
 <a class="btn ghost" href="https://github.com/shinho-o/humor-harness/blob/main/README.en.md">English README</a>
@@ -93,7 +93,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <table>
 <tr><th>What</th><th>Result</th></tr>
 <tr><td>Tone</td><td>Awkward "summarising" endings appeared at the bridge stage (19% → 42%) and vanished when tone became its own stage. Final rates: P 23%, K 20%, J 40%, J2 0%, J3 0%.</td></tr>
-<tr><td>Rerun on GPT</td><td>20 photos, pre-registered. GPT's J had only 1/20 nominal endings, so by the locked rule the main prediction is "not decidable". The rise at the bridge stage (9.9% → 20.6%) and 0% in J2 and J3 did replicate. Funniness was not measured.</td></tr>
+<tr><td>Rerun on GPT</td><td>20 photos, plan locked in advance. GPT's J had only 1/20 nominal endings, so by the locked rule the main prediction is "not decidable". The rise at the bridge stage (9.9% → 20.6%) and 0% in J2 and J3 did replicate. Funniness was not measured.</td></tr>
 <tr><td>Crowd vote</td><td>Closed at 2 sessions (30 items). The locked analysis ran once; the sample is too small for any verdict.</td></tr>
 <tr><td>New Yorker Caption Contest ablation</td><td>The only confirmed effect was "generate many candidates, then pick": +11.4 percentile points (95% CI 4.0 to 18.7). Scored by a taste model, not human votes.</td></tr>
 <tr><td>Instagram comments</td><td>AI comments were also drafted while reading comments on Instagram humor accounts, but they did not fit the Instagram voice, so that part was dropped.</td></tr>
@@ -123,6 +123,15 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <li>Only 2 crowd sessions, so the conditions cannot be ranked.</li>
 <li>J − K mixes staging with "more candidates, then pick".</li>
 <li>One model family for all generation, so model and structure effects are not separated.</li>
+</ol>
+
+<h2>Using it</h2>
+<p><code>structure/</code> can be loaded as a humor skill for coding agents such as Claude Code or Codex. Of the conditions, <b>J3</b> (memo-only bridge, wording written last) is recommended: it had the fewest tone problems, though it was not shown to be funnier. Replace the lens list and the tone-layer examples with real lines from your own audience.</p>
+<h2>For whoever continues this</h2>
+<ol>
+<li><b>The analysis is ready:</b> with about 60 crowd sessions, run the locked <code>analysis/pl_bootstrap.py</code>.</li>
+<li><b>A candidate-matched K is missing:</b> J − K mixes the structure with "generate many, then pick".</li>
+<li><b>Swap the lenses and tone examples for current twenty-somethings:</b> pilot feedback called the captions "very 2010".</li>
 </ol>
 
 <h2>Run it on your own data</h2>
@@ -157,7 +166,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p style="font-size:14.5px">All 16 references, stage by stage: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a></p>
 
 <footer>humor harness · Shinhoo Yoon · Code MIT, documents and data CC BY 4.0 · <a href="../">한국어 페이지</a></footer>
-<p style="font-size:13px;color:#59636e">Cite as: Yoon, S. (2026). <i>humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test</i> [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness (<a href="https://github.com/shinho-o/humor-harness/blob/main/CITATION.cff">BibTeX</a>)</p>
+<p style="font-size:13px;color:#59636e">Cite as: Yoon, S. (2026). <i>humor-harness: A staged prompt structure for humor generation in LLMs, with a blind human test</i> [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness (<a href="https://github.com/shinho-o/humor-harness/blob/main/CITATION.cff">BibTeX</a>)</p>
 </main>
 <script data-goatcounter="https://humor-harness.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

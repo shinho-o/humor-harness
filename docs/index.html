@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>유머 하네스 (humor harness): 한국 20대 웃음 구조 실험</title>
-<meta name="description" content="유머 하네스(humor harness, 유머 하네스 스킬): LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 다단계 구조와, sha256 사전 등록·블라인드 best-worst 투표로 검증한 실험 기록.">
+<meta name="description" content="유머 하네스(humor harness, 유머 하네스 스킬): LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 단계별 구조와, sha256 사전 등록·블라인드 best-worst 투표로 검증한 실험 기록.">
 <meta name="keywords" content="유머 하네스, 유머하네스, 유머 하네스 스킬, humor harness, AI 웃기게 만드는 법, AI 재밌게 만드는 법, 웃음 스킬, 조크 스킬, 조크 하네스, LLM 유머, 짤 제목, 프롬프트 엔지니어링, 블라인드 평가">
 <meta name="google-site-verification" content="A457XJhWCM2IdbIdfX5sWhBa8Bj8R-ftzSJ-oWY718E" />
 <link rel="canonical" href="https://shinho-o.github.io/humor-harness/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="en" href="https://shinho-o.github.io/humor-harness/en/">
 <link rel="alternate" hreflang="x-default" href="https://shinho-o.github.io/humor-harness/en/">
 <meta property="og:title" content="유머 하네스 (humor harness)">
-<meta property="og:description" content="LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 다단계 구조와 블라인드 평가 실험 기록">
+<meta property="og:description" content="LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 단계별 구조와 블라인드 평가 실험 기록">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shinho-o.github.io/humor-harness/">
 <meta property="og:image" content="https://shinho-o.github.io/humor-harness/social.png">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shinho-o.github.io/humor-harness/social.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"humor-harness (유머 하네스)","alternateName":["유머 하네스","유머하네스","유머 하네스 스킬","humor harness","조크 하네스","웃음 스킬","조크 스킬"],"description":"LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 다단계 구조와 블라인드 평가 실험","codeRepository":"https://github.com/shinho-o/humor-harness","author":{"@type":"Person","name":"Shinhoo Yoon"},"inLanguage":"ko","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"humor-harness (유머 하네스)","alternateName":["유머 하네스","유머하네스","유머 하네스 스킬","humor harness","조크 하네스","웃음 스킬","조크 스킬"],"description":"LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 단계별 구조와 블라인드 평가 실험","codeRepository":"https://github.com/shinho-o/humor-harness","author":{"@type":"Person","name":"Shinhoo Yoon"},"inLanguage":"ko","license":"https://opensource.org/licenses/MIT"}
 </script>
 <style>
 :root{--ink:#1f2328;--mut:#59636e;--line:#d0d7de;--acc:#2457a6;--bg:#fff;--soft:#f6f8fa}
@@ -46,7 +46,7 @@ th{background:var(--soft)}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
 footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
 </style>
-<meta name="citation_title" content="humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test">
+<meta name="citation_title" content="humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Blind Human Test">
 <meta name="citation_author" content="Yoon, Shinhoo">
 <meta name="citation_publication_date" content="2026/12/02">
 <meta name="citation_public_url" content="https://github.com/shinho-o/humor-harness">
@@ -55,15 +55,15 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <main>
 <a href="en/" style="float:right;font-size:14px">English</a>
 <h1>유머 하네스 (humor harness)</h1>
-<p class="sub">LLM이 한국 20대에게 웃긴 짤 제목을 쓰게 하는 다단계 구조와, 그 구조를 블라인드 사람 투표로 검증한 실험 기록입니다.</p>
-<p class="status">상태: 2026-12-02 군중 2세션에서 응답을 마감했고, 조건 간 우열은 판정할 수 없습니다. 검증 절차를 갖춘 미완 실험으로 공개합니다.</p>
+<p class="sub">웃기는 사람이 떠올리는 순서를 단계별로 LLM에 입히면 한국 20대가 더 웃기다고 고를지 실험했습니다. 같은 사진에 다섯 조건을 돌려 조건 이름을 가린 투표로 비교하려 했습니다. 응답이 2세션에서 끝나 표본이 부족했고, 이 구조가 기본 지시보다 나은지는 확인하지 못했습니다.</p>
+<p class="status">재현 주의: 생성에 쓴 실제 사람 예시와 사진은 저작권과 개인정보 때문에 공개하지 않아, 같은 결과를 그대로 재현할 수는 없습니다.</p>
 <p>
 <a class="btn" href="https://github.com/shinho-o/humor-harness">GitHub 저장소 보기</a>
 <a class="btn ghost" href="https://github.com/shinho-o/humor-harness/blob/main/AGENTS.md">다시 돌리는 법 (AGENTS.md)</a>
 </p>
 <p>직접 해 보기: <a href="https://shinho-o.github.io/project2602/">이 짤 제목, 웃긴가요?</a> · <a href="https://shinho-o.github.io/project2602/type/">나의 유머 유형 테스트</a> (사진 한 장에 붙은 제목 셋 중 가장 웃긴 것과 가장 별로인 것을 고릅니다)</p>
 <p>짧게 읽을 거리: <a href="ai-humor/">AI 웃기게 만드는 법: 이 실험에서 배운 7가지</a></p>
-<p>저장소의 <code>structure/</code> 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬입니다. 서울대학교 수업 "AI 기반 창업 방법론" 프로젝트로 만들었고, 구현과 정리에는 Claude Code를, 생성 모델로는 Claude Opus를 썼습니다.</p>
+<p>서울대학교 수업 "AI 기반 창업 방법론" 프로젝트입니다. 구현은 Claude Code로 했고, 생성 모델은 Claude Opus입니다.</p>
 
 <h2>짤 제목은 시험대일 뿐입니다</h2>
 <p>이 실험에서 짤 제목을 고른 이유는 하나입니다. 사진 한 장, 한 줄이라 사람에게 "어느 쪽이 더 웃긴가"를 빠르게 물을 수 있어서입니다. 검증하려던 것은 제목이 아니라 <b>웃음을 만드는 구조</b>입니다. 뻔한 반응 적기 → 서로 못 보는 렌즈로 동시에 떠올리기 → 두 발상 잇기 → 거르기 → 말투 → 고르기는 입력이 사진이든 글이든 상황이든 그대로 쓸 수 있습니다.</p>
@@ -80,7 +80,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 
 <h2>방법</h2>
 <ul>
-<li>같은 사진 40장에 다섯 조건을 돌렸습니다: P 기본 지시, K 지식 한 번에, J 다단계, J2 J에 말투 층 교체, J3 다리는 메모만 쓰고 말은 마지막에 처음 쓰기.</li>
+<li>같은 사진 40장에 다섯 조건을 돌렸습니다: P 기본 지시, K 지식 한 번에, J 단계별, J2 J에 말투 층 교체, J3 다리는 메모만 쓰고 말은 마지막에 처음 쓰기.</li>
 <li>조건 이름을 가린 채 셋씩 보여 주고 "가장 재밌음"과 "가장 별로"를 고르게 했습니다(best-worst). 분석은 Plackett-Luce와 사람 단위 부트스트랩 95% 구간입니다.</li>
 <li>예측, 비교할 대비, 제외 규칙, 분석 스크립트, 마감 시각을 응답 전에 sha256으로 잠가 바로 커밋했습니다. 바뀐 설계는 모두 "수정 N"으로 남겼습니다.</li>
 <li>AI 판정은 정답으로 쓰지 않았고, 연구자 본인 응답은 군중 분석에서 뺐습니다.</li>
@@ -95,7 +95,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <table>
 <tr><th>무엇</th><th>결과</th></tr>
 <tr><td>말투</td><td>어색한 명사형 끝맺음은 다리 단계에서 생겼고(19% → 42%), 말투를 따로 다룬 J2·J3 최종 제목에서는 0%였습니다. 최종 비율은 P 23%, K 20%, J 40%, J2 0%, J3 0%입니다.</td></tr>
-<tr><td>GPT로 다시 돌리기</td><td>사진 20장, 사전 잠금. GPT에서는 J부터 명사형이 1/20뿐이라 잠근 규칙대로 "판정 불가"입니다. 다리 단계에서 명사형이 느는 현상(9.9% → 20.6%)과 J2·J3 0%는 같았습니다. 웃김은 재지 않았습니다.</td></tr>
+<tr><td>GPT로 다시 돌리기</td><td>사진 20장, 계획을 미리 잠금. GPT에서는 J부터 명사형이 1/20뿐이라 잠근 규칙대로 "판정 불가"입니다. 다리 단계에서 명사형이 느는 현상(9.9% → 20.6%)과 J2·J3 0%는 같았습니다. 웃김은 재지 않았습니다.</td></tr>
 <tr><td>군중 투표</td><td>2세션 30문항에서 마감했습니다. 잠근 분석을 한 번 돌렸지만 표본이 부족해 판정하지 않습니다.</td></tr>
 <tr><td>뉴요커 캡션 층 빼 보기</td><td>확인된 효과는 "후보를 많이 만들고 고르기"뿐이었습니다(+11.4 백분위, 95% 구간 4.0~18.7). 사람 투표가 아니라 취향 모델 채점입니다.</td></tr>
 <tr><td>인스타 댓글</td><td>인스타그램 유머 계정의 댓글을 보며 AI 댓글도 만들어 봤지만, 인스타 감성과 맞지 않아 그만뒀습니다.</td></tr>
@@ -126,11 +126,25 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <li>생성은 Claude Opus 한 모델이라 모델 효과와 구조 효과를 아직 나누지 못했습니다.</li>
 </ul>
 
+<h2>써 보기</h2>
+<p>저장소의 <code>structure/</code> 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬입니다.</p>
+<ul>
+<li>조건 중에서는 <b>J3</b>(다리는 메모만, 말은 마지막에 처음 쓰기)를 권합니다. 말투 문제가 가장 적었던 마지막 구조입니다. 더 웃기다는 것은 확인하지 못했습니다.</li>
+<li>렌즈 목록과 말투 층의 예시는 연구자 한 사람과 예전 제목학원 명작에 맞춰져 있습니다. 쓰려는 대상의 실제 문장으로 바꿔 넣어야 합니다.</li>
+</ul>
+
+<h2>이어서 할 사람에게</h2>
+<ol>
+<li><b>분석은 바로 돌릴 수 있습니다.</b> 응답이 60세션쯤 모이면 잠근 스크립트 <code>analysis/pl_bootstrap.py</code>에 넣기만 하면 됩니다.</li>
+<li><b>후보 수를 맞춘 K 조건이 빠져 있습니다.</b> J는 후보를 많이 만들고 고르지만 K는 그렇지 않아, J와 K의 차이에 "많이 만들고 고르기" 효과가 섞여 있습니다.</li>
+<li><b>렌즈와 말투 예시를 20대 것으로 갈아야 합니다.</b> 파일럿에서 "30~40대가 쓴 것 같다", "2010년 감성"이라는 말을 들었습니다.</li>
+</ol>
+
 <h2>저장소에 있는 것</h2>
 <ul>
 <li><code>sense/</code> 연구자의 웃음 감각 문서와 말투 분석</li>
 <li><code>structure/</code> 조건별 단계 지시문 (유머 하네스 스킬 본체)</li>
-<li><code>data/</code> 어휘·밈 사전, AI 산출물, 사전 등록 분석 계획과 잠금 파일</li>
+<li><code>data/</code> 어휘·밈 사전, AI 산출물, 미리 잠근 분석 계획과 변경 기록</li>
 <li><code>run/</code> Claude Code·Codex 등 어떤 CLI 에이전트로든 다시 돌리는 실행기</li>
 <li><code>analysis/</code> Plackett-Luce 부트스트랩과 그림 스크립트</li>
 </ul>
@@ -149,7 +163,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p style="font-size:14.5px;color:#59636e">우리 관찰과 같은 방향을 보인 연구</p>
 <ul style="font-size:14.5px">
 <li>Reinhart, A. 외 (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. PNAS 122(8). <a href="https://doi.org/10.1073/pnas.2422455122">doi</a><br>LLM 글은 사람보다 명사 중심이고, 지시 학습을 한 모델에서 더 심합니다. 다리 단계에서 "~함·~됨" 끝맺음이 늘어난 관찰과 같은 방향입니다.</li>
-<li>Tikhonov, A., &amp; Shtykovskiy, P. (2024). Humor Mechanics: Advancing Humor Generation with Multistep Reasoning. ICCC 2024. <a href="https://arxiv.org/abs/2405.07280">arXiv</a><br>다단계 생성은 "들어 본 농담"을 27%에서 18%로 줄였지만, 재미 점수 차이는 저자도 약하다고 봤습니다. 단계가 진부함은 줄여도 재미를 보장하진 않는다는 우리 결과와 같습니다.</li>
+<li>Tikhonov, A., &amp; Shtykovskiy, P. (2024). Humor Mechanics: Advancing Humor Generation with Multistep Reasoning. ICCC 2024. <a href="https://arxiv.org/abs/2405.07280">arXiv</a><br>여러 단계 생성은 "들어 본 농담"을 27%에서 18%로 줄였지만, 재미 점수 차이는 저자도 약하다고 봤습니다. 단계가 진부함은 줄여도 재미를 보장하진 않는다는 우리 결과와 같습니다.</li>
 <li>Dubey, S. (2025). HumorPlanSearch: Structured Planning and HuCoT for Contextual AI Humor. <a href="https://arxiv.org/abs/2508.11429">arXiv</a><br>사람 예비 평가에서 단계 틀로 쓴 농담이 "건조하다"는 평을 받았습니다. 단계를 늘리면 말투가 딱딱해진다는 우리 관찰과 같습니다.</li>
 <li>Šuppa, M. 외 (2026). RAGthoven at SemEval-2026 Task 1: A Multi-Stage Pipeline Walks Into a Benchmark and Barely Clears the Bar. <a href="https://arxiv.org/abs/2607.13189">arXiv</a><br>4단계 파이프라인이 단순 기준선과 공동 1위였습니다. 단계를 늘리는 것만으로는 부족하다는 근거입니다.</li>
 </ul>
@@ -163,7 +177,7 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p style="font-size:14.5px">전체 16편과 단계별 비교: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.md">RELATED_WORK.md</a></p>
 
 <footer>유머 하네스 (humor harness) · Shinhoo Yoon · 코드 MIT, 문서와 데이터 CC BY 4.0</footer>
-<p style="font-size:13px;color:#59636e">인용: Yoon, S. (2026). <i>humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test</i> [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness (<a href="https://github.com/shinho-o/humor-harness/blob/main/CITATION.cff">BibTeX</a>)</p>
+<p style="font-size:13px;color:#59636e">인용: Yoon, S. (2026). <i>humor-harness: A staged prompt structure for humor generation in LLMs, with a blind human test</i> [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness (<a href="https://github.com/shinho-o/humor-harness/blob/main/CITATION.cff">BibTeX</a>)</p>
 </main>
 <script data-goatcounter="https://humor-harness.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

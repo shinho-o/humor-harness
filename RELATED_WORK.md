@@ -22,7 +22,7 @@
 - **Jentzsch & Kersting (2023)**, ChatGPT is fun, but it is not funny! Humor is still challenging Large Language Models. WASSA 2023, pp. 325–340. https://aclanthology.org/2023.wassa-1.29
   농담을 1,008번 시키자 90% 넘게가 같은 25개의 변형이었다. 기본값으로 두면 같은 데로 몰린다는 근거다.
 - **Tikhonov & Shtykovskiy (2024)**, Humor Mechanics: Advancing Humor Generation with Multistep Reasoning. ICCC 2024. https://arxiv.org/abs/2405.07280
-  연상을 먼저 넓게 뽑는 다단계 생성. 사람 평가에서 "들어 본 농담" 비율이 27%에서 18%로 줄었지만, 재미 점수 차이(2.56 대 2.72)는 저자도 약한 근거(p = 6.89%)라고 적었다. 다단계가 **진부함을 줄인다**는 근거, 재미를 올린다는 근거는 약하다는 점이 이 프로젝트와 같은 방향이다.
+  연상을 먼저 넓게 뽑는 여러 단계 생성. 사람 평가에서 "들어 본 농담" 비율이 27%에서 18%로 줄었지만, 재미 점수 차이(2.56 대 2.72)는 저자도 약한 근거(p = 6.89%)라고 적었다. 다단계가 **진부함을 줄인다**는 근거, 재미를 올린다는 근거는 약하다는 점이 이 프로젝트와 같은 방향이다.
 
 ### 2 렌즈 동시 발상: 넓게, 서로 모르게
 - **Meincke, Mollick, Terwiesch (2024)**, Prompting Diverse Ideas: Increasing AI Idea Variance. https://arxiv.org/abs/2402.01727
@@ -68,7 +68,7 @@
   LLM 응답은 사람 중하위권이었고, LLM 판정은 참신성을, 사람은 공감을 중시했다.
 - **Hessel 외 (2023)**, Do Androids Laugh at Electric Sheep? Humor "Understanding" Benchmarks from The New Yorker Caption Contest. ACL 2023 (Best Paper), pp. 688–714. https://aclanthology.org/2023.acl-long.41
 
-### 구조 전체: 다단계·다중 에이전트 유머 생성
+### 구조 전체: 단계별·다중 에이전트 유머 생성
 - **Park 외 (2026)**, K-Humor: Dynamic Multi-Agent LLM Framework for Generation of Culturally Grounded Korean Jokes. Findings of EMNLP 2026, pp. 41292–41315. https://aclanthology.org/2026.findings-emnlp.1936/
   가장 가까운 한국어 선행연구. 문화 인식·청중 시뮬레이션·편집·펀치라인 역할의 에이전트로 나눴고 단일 프롬프트보다 나았지만, 사람 농담이 창의성에서 여전히 앞섰다. K-Humor가 **역할**로 나눈다면 이 구조는 **사람이 웃음을 떠올리는 순서**로 나눈다.
 - **Šuppa 외 (2026)**, RAGthoven at SemEval-2026 Task 1: A Multi-Stage Pipeline Walks Into a Benchmark and Barely Clears the Bar. https://arxiv.org/abs/2607.13189
@@ -81,8 +81,8 @@
 주장하는 것
 - 단계 순서를 이론이 아니라 한 사람의 웃음 감각(`sense/01_humor_sense.md`)에서 가져와 재현 가능한 지시문으로 만들었다.
 - 렌즈를 서로 못 보는 분리 세션으로 돌리고, 다리에서 서로 다른 렌즈의 발상을 잇게 했다.
-- 생각과 말을 단계로 떼면(J3) 다단계 생성이 만드는 어색한 말투가 사라지는 것을 단계별 추적으로 보였다(Claude Opus 한 모델).
-- 조건을 한 층씩 더하는 설계(P → K → J → J2 → J3)와 sha256 사전 등록으로, 무엇이 효과인지 나눌 수 있게 했다.
+- 생각과 말을 단계로 떼면(J3) 여러 단계 생성이 만드는 어색한 말투가 사라지는 것을 단계별 추적으로 보였다(Claude Opus 한 모델).
+- 조건을 한 층씩 더하는 설계(P → K → J → J2 → J3)와 sha256 사전 잠금과 변경 기록으로, 무엇이 효과인지 나눌 수 있게 했다.
 
 주장하지 않는 것
 - 이 구조가 더 웃긴 제목을 만든다는 것. 군중 투표가 2세션이라 판정하지 못했다.

@@ -62,7 +62,7 @@ Claimed
 - Stage order taken from one person's sense of humor (`sense/01_humor_sense.md`) and turned into reproducible prompts.
 - Lenses run as mutually isolated sessions; the bridge joins ideas across lenses.
 - Separating idea from wording (J3) removed the awkward tone that staged generation produced, shown by stage-level tracing (one model, Claude Opus).
-- Layer-by-layer conditions (P → K → J → J2 → J3) with sha256 pre-registration to isolate effects.
+- Layer-by-layer conditions (P → K → J → J2 → J3) with a sha256-locked plan with change log to isolate effects.
 
 Not claimed
 - That the structure produces funnier captions: the crowd vote closed at 2 sessions with no verdict.
