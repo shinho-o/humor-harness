@@ -8,6 +8,16 @@
 
 서울대 수업 "AI 기반 창업 방법론" 프로젝트의 공개 기록이다. 감각, 구조(단계별 지시문), AI 산출물, 사전 등록한 분석 계획, 어떤 모델로든 다시 돌릴 수 있는 실행 도구가 들어 있다. 구조 폴더는 Claude Code나 Codex 같은 코딩 에이전트에 그대로 얹어 쓰는 유머 하네스 스킬로 읽어도 된다. 한 장 소개: https://shinho-o.github.io/humor-harness/ · 직접 해 보기: [나의 유머 유형 테스트](https://shinho-o.github.io/project2602/type/) · [AI 웃기게 만드는 법](https://shinho-o.github.io/humor-harness/ai-humor/)
 
+## 짤 제목은 시험대일 뿐이다
+
+짤 제목을 고른 이유는 사진 한 장, 한 줄이라 사람에게 "어느 쪽이 더 웃긴가"를 빠르게 물을 수 있어서다. 검증하려던 것은 제목이 아니라 웃음을 만드는 구조다. 뻔한 반응 적기 → 서로 못 보는 렌즈로 동시에 떠올리기 → 두 발상 잇기 → 거르기 → 말투 → 고르기는 입력이 사진이든 글이든 상황이든 그대로 쓸 수 있다.
+
+- 이미 옮겨 본 것: 같은 짜임을 게시물 댓글 자리로 옮긴 댓글 구조(`structure/comment/`)
+- 바로 옮길 수 있는 것: 단톡방 드립, 상품·이벤트 문구, 발표 첫마디, 밈 문구, 게임·캐릭터 대사, 콩트 펀치라인
+- 바꿔 끼울 곳: 1단계 입력, 렌즈 목록, 말투 층의 예시. 나머지 단계는 같다.
+
+사람 투표로 확인한 것은 짤 제목뿐이고, 다른 형식에서 더 웃긴지는 아직 재지 않았다.
+
 ## 질문
 
 사람이 웃기는 방식을 단계로 나눠(뻔한 반응 → 여러 렌즈 동시 발상 → 다리 → 말투 → 고르기) LLM에 입히면, 같은 지식을 한 번에 준 것보다 한국 20대가 더 웃기다고 고르는가.
@@ -234,6 +244,22 @@ figures/     그림 (fig1~fig3)
 ```
 
 원래 프로젝트의 심사 페이지: https://shinho-o.github.io/project2602/
+
+## 인용하기
+
+비슷한 주제를 연구하다 이 기록이 도움이 됐다면 아래처럼 인용해 주세요. GitHub 오른쪽의 "Cite this repository"([`CITATION.cff`](CITATION.cff))에서도 복사할 수 있다.
+
+> Yoon, S. (2026). *humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test* [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness
+
+```bibtex
+@misc{yoon2026humorharness,
+  author = {Yoon, Shinhoo},
+  title  = {humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test},
+  year   = {2026},
+  howpublished = {\url{https://github.com/shinho-o/humor-harness}},
+  note   = {Seoul National University class project}
+}
+```
 
 ## 라이선스
 

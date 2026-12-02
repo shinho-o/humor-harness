@@ -8,6 +8,16 @@
 
 This is the public record of a Seoul National University class project ("AI-based Startup Methodology"). It asks whether one person's way of being funny, broken into stages, makes an LLM write funnier one-line photo captions (Korean "meme titles") for people in their twenties. The repo holds the humor sense document, the stage prompts, AI outputs, the pre-registered analysis plan, and a runner that works with any CLI coding agent. The prompts are in Korean, but the structure itself is language-agnostic, and the section [Running it in another language](#running-it-in-another-language) explains what to swap.
 
+## Captions are only the test bench
+
+Photo captions were chosen because one photo and one line let people answer "which is funnier?" quickly. What was under test is the structure for producing humor, not captions: list the obvious reactions → ideate through isolated lenses → bridge two ideas → filter → tone → pick. The input can be a photo, a text, or a situation.
+
+- Already ported: a comment structure for replies under a post (`structure/comment/`)
+- Easy to port: group-chat quips, product or event copy, talk openers, meme text, game or character lines, sketch punchlines
+- What to swap: the stage-1 input, the lens list, and the tone-layer examples. The other stages stay the same.
+
+Only captions were checked with human votes; other formats have not been measured.
+
 ## Question
 
 If you split the way a funny person thinks into stages (list the obvious reactions → generate ideas through several isolated lenses at once → bridge two ideas → tone → pick one), does an LLM produce captions that people pick as funnier than when it gets the same knowledge in a single prompt?
@@ -130,6 +140,22 @@ The full sequence per condition is in [`AGENTS.md`](AGENTS.md) (Korean; a coding
 ## Data and ethics
 
 Only what the project made is published: the sense documents, lexicon, structure, analysis plan and AI outputs. Collected human text (community comments, YouTube comments, Instagram observations) was read from public posts only, stored without author names, and kept private; only aggregates appear here. Photos excluded real people's faces and religious images, and are not redistributed.
+
+## How to cite
+
+If this record helps your research, please cite it as below, or use "Cite this repository" on GitHub ([`CITATION.cff`](CITATION.cff)).
+
+> Yoon, S. (2026). *humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test* [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness
+
+```bibtex
+@misc{yoon2026humorharness,
+  author = {Yoon, Shinhoo},
+  title  = {humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test},
+  year   = {2026},
+  howpublished = {\url{https://github.com/shinho-o/humor-harness}},
+  note   = {Seoul National University class project}
+}
+```
 
 ## Citation and license
 

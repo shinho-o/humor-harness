@@ -45,6 +45,15 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p class="sub">Ask ChatGPT or Claude to "be funny" and you usually get something predictable and stiff. This project tried to give an LLM a joke-writing skill by splitting a funny person's process into stages, then checked it with blind human votes.</p>
 <p class="note">Up front: it is not yet shown that people find the staged captions funnier. The vote closed at 2 sessions. Still, it sometimes produced genuinely funny captions, and to the researcher it was clearly better than just asking "be funny" without the structure. That judgment is one person's, not confirmed by a crowd vote. Below, confirmed results and observations are kept apart.</p>
 
+<h2>First: this is not only for captions</h2>
+<p>Photo captions were chosen for one reason: one photo and one line let people answer "which is funnier?" quickly. What was under test is not captions but the <b>structure for producing humor</b>: list the obvious reactions → ideate through lenses that cannot see each other → bridge two ideas → filter → tone → pick. It works the same whether the input is a photo, a text, or a situation.</p>
+<ul>
+<li><b>Already ported:</b> a comment structure that moves the same pipeline to replies under a post (<code>structure/comment/</code>)</li>
+<li><b>Easy to port:</b> group-chat quips, product or event copy, talk openers, meme text, game or character lines, punchlines for a sketch</li>
+<li><b>What to swap:</b> the stage-1 input (text or a situation instead of a photo), the lens list, and the examples in the tone layer. The other stages stay the same.</li>
+</ul>
+<p>Only captions were checked with human votes; whether other formats get funnier has not been measured yet.</p>
+
 <h2>1. Write down the obvious reactions first</h2>
 <p>LLM humor collapses onto the same answers: in one study, over 90% of 1,008 ChatGPT jokes were variants of the same 25. The first stage lists about eight reactions anyone would have, and later stages drop candidates that overlap with them.</p>
 
@@ -68,18 +77,29 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p>By a GPT-4 judge, Claude captions beat top human captions 54% of the time; human experts preferred them 1.6% of the time. Here AI judgments were reference only; the ground truth was blind human votes.</p>
 
 <h2>Same photo, different caption</h2>
-<p>Captions from a plain "write a funny caption" prompt, and from conditions that added humor principles, cultural frames, or many candidates then a pick. The photos are Comedy Wildlife Photography Awards finalists, so only the scene is described.</p>
+<p>Captions from a plain "write a funny caption" prompt, and from conditions that added humor principles, cultural frames, or many candidates then a pick. The photos are Comedy Wildlife Photography Awards finalists and the photographers hold the copyright, so they are not reproduced here. "See photo" opens the official finalists gallery for that year; look for the photographer's name.</p>
 <table>
 <tr><th>Scene</th><th>Plain prompt</th><th>With layers added</th></tr>
-<tr><td>A squirrel with its head stuck in a tree hole, legs flailing</td><td>Hunting for the AirPod that fell into the gap by the bed</td><td><b>Flipping the USB for the third time</b></td></tr>
-<tr><td>A gorilla with one hand on its head and a knee raised to the other hand</td><td>3 seconds out the door: "oh wait, my AirPods!"</td><td><b>Head, shoulders, knees and toes… at 2x speed</b></td></tr>
-<tr><td>A pufferfish facing the camera, mouth open</td><td>My face when the delivery text arrives</td><td><b>I'm honestly not someone who gets angry</b></td></tr>
+<tr><td>A squirrel with its head stuck in a tree hole, legs flailing <a href="https://www.comedywildlifephoto.com/gallery/finalists/2024_finalists.php" rel="nofollow">see photo</a><br><small>Milko Marchetti, CWPA 2024</small></td><td>Hunting for the AirPod that fell into the gap by the bed</td><td><b>Flipping the USB for the third time</b></td></tr>
+<tr><td>A gorilla with one hand on its head and a knee raised to the other hand <a href="https://www.comedywildlifephoto.com/gallery/finalists/2025_finalists.php" rel="nofollow">see photo</a><br><small>Mark Meth-Cohn, CWPA 2025</small></td><td>3 seconds out the door: "oh wait, my AirPods!"</td><td><b>Head, shoulders, knees and toes… at 2x speed</b></td></tr>
+<tr><td>A pufferfish facing the camera, mouth open <a href="https://www.comedywildlifephoto.com/gallery/finalists/2025_finalists.php" rel="nofollow">see photo</a><br><small>Bingqian Gao, CWPA 2025</small></td><td>My face when the delivery text arrives</td><td><b>I'm honestly not someone who gets angry</b></td></tr>
 </table>
 <p>The plain prompt drifts to relatable everyday situations (AirPods, deliveries, commuting). With layers, the scene is mapped onto something else (a USB plug, a kids' song, a pufferfish that puffs up when angry). When the researcher played the type test several times and picked 89 captions, the plain-prompt caption was picked 8 times. That is one person's choice, and these three came from earlier conditions (principle spread then pick, cultural frames, principles plus knowledge), not the current six-stage structure. Korean originals: USB 세 번째 뒤집는 중 / 머리 어깨 무릎 발… 2배속 / 저 진짜 화 잘 안 내는 성격이에요.</p>
 
 <h2>Try it</h2>
 <p>The blind test (in Korean): <a href="https://shinho-o.github.io/project2602/type/">pick the funniest and least funny of three captions</a>.</p>
 <p>Stage prompts: <a href="https://github.com/shinho-o/humor-harness/tree/main/structure_en">structure_en/</a> (English translation). How to run: <a href="https://github.com/shinho-o/humor-harness/blob/main/README.en.md">README</a>. Prior work: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a>.</p>
+
+<h2>How to cite</h2>
+<p>If this record helps your research, please cite it as below. The structure (prompts), the pre-registration procedure and the analysis scripts are free to reuse (code MIT, documents and data CC BY 4.0). The same entry is available from "Cite this repository" on the GitHub page.</p>
+<p style="font-size:14.5px">Yoon, S. (2026). <i>humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test</i> [Computer software and dataset]. GitHub. https://github.com/shinho-o/humor-harness</p>
+<pre style="font-size:13px;overflow-x:auto">@misc{yoon2026humorharness,
+  author = {Yoon, Shinhoo},
+  title  = {humor-harness: A Staged Prompt Structure for Humor Generation in LLMs, with a Pre-registered Blind Human Test},
+  year   = {2026},
+  howpublished = {\url{https://github.com/shinho-o/humor-harness}},
+  note   = {Seoul National University class project}
+}</pre>
 
 <h2>References</h2>
 <p style="font-size:14.5px;color:#59636e">Work the structure was built on</p>

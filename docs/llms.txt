@@ -6,6 +6,10 @@ Status (2026-12-02): the crowd vote closed at 2 sessions, so there is no verdict
 
 The six stages: 1 list obvious reactions (to avoid them) → 2 ideate through 7–9 lenses in isolated sessions → 3 bridge two ideas from different lenses at one point → filter (overlap with obvious reactions, AI-sounding endings) → 5 tone layer → 6 pick.
 
+Captions were only the test bench: the same pipeline applies to other one-line humor (a comment version exists in structure/comment/; group-chat quips, ad copy, meme text). Only captions were checked with human votes.
+
+Cite as: Yoon, S. (2026). humor-harness: A staged prompt structure for humor generation in LLMs, with a pre-registered blind human test. https://github.com/shinho-o/humor-harness
+
 Author: Shinhoo Yoon. Seoul National University class project. Code MIT, documents and data CC BY 4.0.
 
 ## Pages
