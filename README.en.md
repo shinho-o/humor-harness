@@ -74,10 +74,12 @@ Nothing in the stage skeleton is Korean-specific. What is Korean-specific is the
 | One fresh session per stage and per lens, passing only files (`run/run_cli.py stage`) | The slang/meme lexicon `data/lexicon/joker_lexicon_current.json` (shape: `["term: meaning and usage", ...]`) |
 | The lens list in `structure/common/lenses.md` (translated in the stage diagram above) | Example files in `examples/` (`real_pool`, `legend`, `hard`): real funny replies, classic captions, top comments with like counts from your community |
 | Overlap filter against the obvious reactions (`--sim 0.5`, character bigrams) | Tone criteria inside the prompts (sentence length, endings, register) and the `BLOCK`/`BLOCK2` regexes in `run/run_cli.py`, which target Korean endings |
-| Five conditions P / K / J / J2 / J3 and the four contrasts K−P, J−K, J2−J, J3−J2 | The prompts' language: translate the text below `---` in `structure/<condition>/*.md`, keeping instructions and output formats unchanged |
+| Five conditions P / K / J / J2 / J3 and the four contrasts K−P, J−K, J2−J, J3−J2 | The prompts' language: an English translation is in [`structure_en/`](structure_en/README.md). Rewrite every line marked `[ADAPT: ...]` (Korean-specific tone rules) for your language and audience first |
 | Blind best-worst test, Plackett-Luce, person-level bootstrap, sha256 pre-registration | Photos or scenes for your audience |
 
 Practical notes:
+
+- `structure_en/` is a translation, not the tested condition. Runs with it are a different condition; say so in `runs/<run>/NOTES.md`.
 
 - For English, character bigrams still work for the overlap filter, but word-level overlap may suit better. Note any change in `runs/<run>/NOTES.md`.
 - Set the regex filter to `--block none` unless you write your own list of "AI-sounding" patterns for your language.
