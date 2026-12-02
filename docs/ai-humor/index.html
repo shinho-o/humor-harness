@@ -33,6 +33,9 @@ h2{font-size:20px;margin:40px 0 8px;padding-top:14px;border-top:1px solid var(--
 p,li{margin:0 0 10px}
 .note{background:var(--soft);padding:10px 14px;font-size:14.5px;color:var(--mut)}
 a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
 footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -65,6 +68,16 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 
 <h2>7. AI에게 재밌냐고 묻지 않기</h2>
 <p>AI 판정으로는 Claude 캡션이 사람 상위 캡션을 54% 이겼지만, 사람 전문가는 1.6%만 Claude 쪽을 골랐다는 연구가 있습니다. 이 실험도 AI 판정은 참고로만 쓰고, 정답은 조건을 가린 사람 투표로만 정했습니다.</p>
+
+<h2>같은 사진, 다른 제목</h2>
+<p>그냥 "웃긴 제목 써 줘"라고 했을 때(기본 지시)와, 웃음의 원리·문화 틀을 넣거나 후보를 여러 개 쓰고 고르게 했을 때 나온 제목입니다. 사진은 코미디 야생동물 사진전 수상작이라 싣지 않고 장면만 적었습니다.</p>
+<table>
+<tr><th>장면</th><th>그냥 시켰을 때</th><th>층을 넣었을 때</th></tr>
+<tr><td>다람쥐가 나무 구멍에 머리를 박고 다리만 버둥거림</td><td>침대 틈으로 떨어진 에어팟 찾는 중</td><td><b>USB 세 번째 뒤집는 중</b></td></tr>
+<tr><td>고릴라가 한 손은 머리에, 무릎은 다른 손에 갖다 댐</td><td>현관문 나서고 3초 뒤 '아 맞다 에어팟!'</td><td><b>머리 어깨 무릎 발… 2배속</b></td></tr>
+<tr><td>복어가 입을 벌리고 정면을 봄</td><td>택배 도착 문자 받았을 때 표정</td><td><b>저 진짜 화 잘 안 내는 성격이에요</b></td></tr>
+</table>
+<p>그냥 시키면 에어팟, 택배, 출근처럼 누구나 겪는 공감 상황으로 몰립니다. 층을 넣으면 장면을 다른 것(USB, 율동, 화나면 부푸는 복어)에 겹쳐 비틉니다. 연구자가 유형 테스트를 직접 여러 판 하며 제목 89개를 골랐을 때, 기본 지시 제목을 고른 것은 8번이었습니다. 연구자 한 사람의 선택이고, 위 세 제목은 지금의 6단계 구조가 아니라 그 전 단계 조건(원리 확산 후 고르기, 문화 틀, 원리와 지식)에서 나왔습니다.</p>
 
 <h2>직접 해 보기</h2>
 <p>직접 해 보기: <a href="https://shinho-o.github.io/project2602/">이 짤 제목, 웃긴가요?</a> · <a href="https://shinho-o.github.io/project2602/type/">나의 유머 유형 테스트</a> (사진 한 장에 붙은 제목 셋 중 가장 웃긴 것과 가장 별로인 것을 고릅니다)</p>
