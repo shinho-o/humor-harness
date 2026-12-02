@@ -1,0 +1,26 @@
+# humor harness (유머 하네스)
+
+> A staged prompt structure that tries to make an LLM write funnier one-line photo captions (Korean "meme titles" for people in their twenties), tested with pre-registered (sha256-locked) blind best-worst human votes. Also usable as a joke-writing skill for coding agents such as Claude Code or Codex. Korean name: 유머 하네스. Also described as a joke harness, humor skill, 웃음 스킬, 조크 스킬.
+
+Status (2026-12-02): the crowd vote closed at 2 sessions, so there is no verdict on whether the structure is funnier. The clearest result is about tone: separating the idea (memo) from the wording (written last) removed awkward summary-like Korean endings (J 40% → J2/J3 0%). On New Yorker Caption Contest data, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points, scored by a taste model, not people).
+
+The six stages: 1 list obvious reactions (to avoid them) → 2 ideate through 7–9 lenses in isolated sessions → 3 bridge two ideas from different lenses at one point → filter (overlap with obvious reactions, AI-sounding endings) → 5 tone layer → 6 pick.
+
+Author: Shinhoo Yoon. Seoul National University class project. Code MIT, documents and data CC BY 4.0.
+
+## Pages
+
+- [Project page (Korean)](https://shinho-o.github.io/humor-harness/): question, method, results, limitations
+- [Project page (English)](https://shinho-o.github.io/humor-harness/en/)
+- [AI 웃기게 만드는 법 (how to make AI funny, Korean)](https://shinho-o.github.io/humor-harness/ai-humor/): 7 lessons from the experiment
+- [How to make AI funny (English)](https://shinho-o.github.io/humor-harness/en/make-ai-funny/)
+- [Try the blind test (Korean)](https://shinho-o.github.io/project2602/type/)
+
+## Repository
+
+- [Related work, verified references](https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md)
+- [GitHub repository](https://github.com/shinho-o/humor-harness)
+- [README (English)](https://github.com/shinho-o/humor-harness/blob/main/README.en.md)
+- [Related work, stage by stage](https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md)
+- [Stage prompts, English translation](https://github.com/shinho-o/humor-harness/tree/main/structure_en)
+- [How to run with any CLI agent (AGENTS.md)](https://github.com/shinho-o/humor-harness/blob/main/AGENTS.md)

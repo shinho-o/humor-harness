@@ -67,6 +67,24 @@ footer{color:var(--mut);font-size:13.5px;margin-top:50px;border-top:1px solid va
 <p>The blind test (in Korean): <a href="https://shinho-o.github.io/project2602/type/">pick the funniest and least funny of three captions</a>.</p>
 <p>Stage prompts: <a href="https://github.com/shinho-o/humor-harness/tree/main/structure_en">structure_en/</a> (English translation). How to run: <a href="https://github.com/shinho-o/humor-harness/blob/main/README.en.md">README</a>. Prior work: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a>.</p>
 
+<h2>References</h2>
+<p style="font-size:14.5px;color:#59636e">Work the structure was built on</p>
+<ol style="font-size:14.5px">
+<li>Suls, J. M. (1972). A Two-Stage Model for the Appreciation of Jokes and Cartoons: An Information-Processing Analysis. In <i>The Psychology of Humor</i>, pp. 81–100. Academic Press. <a href="https://doi.org/10.1016/b978-0-12-288950-9.50010-9">doi</a><br>Humor comes from noticing an incongruity and finding the rule that resolves it: the root of the bridge stage.</li>
+<li>Liu, Q. E., et al. (2026). Assessing the Effect of Cross-Domain Mapping on Creativity in Humans and Large Language Models. <a href="https://arxiv.org/abs/2603.19087">arXiv</a><br>Joining distant domains is more original but less feasible (r = −0.74), so the bridge joins ideas from different lenses rather than merely distant ones.</li>
+<li>Jentzsch, S., &amp; Kersting, K. (2023). ChatGPT is fun, but it is not funny! Humor is still challenging Large Language Models. WASSA 2023. <a href="https://aclanthology.org/2023.wassa-1.29">ACL Anthology</a><br>Over 90% of 1,008 jokes were the same 25: why the obvious reactions are listed first.</li>
+<li>Zhang, J., et al. (2024). Humor in AI: Massive Scale Crowd-Sourced Preferences and Benchmarks for Cartoon Captioning. NeurIPS 2024 Datasets &amp; Benchmarks. <a href="https://arxiv.org/abs/2406.10522">arXiv</a><br>An LLM judge had Claude beating top human captions 54.4% of the time; experts chose Claude 1.6%: why only human votes count here.</li>
+<li>Park, M., et al. (2026). K-Humor: Dynamic Multi-Agent LLM Framework for Generation of Culturally Grounded Korean Jokes. Findings of EMNLP 2026. <a href="https://aclanthology.org/2026.findings-emnlp.1936/">ACL Anthology</a><br>The closest Korean work; it splits by role, this structure by the order a person comes up with a joke.</li>
+</ol>
+<p style="font-size:14.5px;color:#59636e">Work pointing the same way as our observations</p>
+<ul style="font-size:14.5px">
+<li>Reinhart, A., et al. (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. PNAS 122(8). <a href="https://doi.org/10.1073/pnas.2422455122">doi</a><br>LLM writing is more noun-heavy than human writing, more so after instruction tuning: the same direction as the stiff endings that appeared at the bridge stage.</li>
+<li>Tikhonov, A., &amp; Shtykovskiy, P. (2024). Humor Mechanics: Advancing Humor Generation with Multistep Reasoning. ICCC 2024. <a href="https://arxiv.org/abs/2405.07280">arXiv</a><br>Multistep generation cut "heard it before" jokes from 27% to 18%, but the funniness gain was weak: stages reduce cliches without guaranteeing laughs, as here.</li>
+<li>Dubey, S. (2025). HumorPlanSearch: Structured Planning and HuCoT for Contextual AI Humor. <a href="https://arxiv.org/abs/2508.11429">arXiv</a><br>A human pilot found jokes from a generic step template "dry", matching the stiffer tone seen here.</li>
+<li>Šuppa, M., et al. (2026). RAGthoven at SemEval-2026 Task 1: A Multi-Stage Pipeline Walks Into a Benchmark and Barely Clears the Bar. <a href="https://arxiv.org/abs/2607.13189">arXiv</a><br>A four-stage pipeline tied with a simple baseline: more stages alone are not enough.</li>
+</ul>
+<p style="font-size:14.5px">All 16 references, stage by stage: <a href="https://github.com/shinho-o/humor-harness/blob/main/RELATED_WORK.en.md">RELATED_WORK.en.md</a></p>
+
 <footer><a href="../">humor harness</a> · Shinhoo Yoon · CC BY 4.0</footer>
 </main>
 </body>
