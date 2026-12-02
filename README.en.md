@@ -31,18 +31,18 @@ The six stages:
 ```
 input (photo or scene description)
   │
-  ① obvious        list ~8 reactions anyone would have, to know what to avoid
+  1 obvious        list ~8 reactions anyone would have, to know what to avoid
   │
-  ② lenses 7–9     isolated sessions, each with one lens only, ideate in parallel
+  2 lenses 7–9     isolated sessions, each with one lens only, ideate in parallel
   │   (character line · community voice · slang/meme · roast/comeback · absurd association · deadpan shrug · nonchalant [+ J3: register switch])
   │
-  ③ bridge         find one point where ideas from two different lenses meet (J: a sentence, J3: a memo)
+  3 bridge         find one point where ideas from two different lenses meet (J: a sentence, J3: a memo)
   │
   filter           drop candidates with character-bigram overlap ≥ 0.5 against the obvious reactions; drop "AI-sounding" endings (regex)
   │
-  ⑤ tone layer     J: polish / J2: rewrite in caption voice / J3: write the memo as words for the first time
+  5 tone layer     J: polish / J2: rewrite in caption voice / J3: write the memo as words for the first time
   │
-  ⑥ pick           one per input (top three for comments)
+  6 pick           one per input (top three for comments)
 ```
 
 ## Results
@@ -61,7 +61,7 @@ input (photo or scene description)
 1. Only 2 crowd sessions (friends), so the five conditions cannot be ranked.
 2. J − K mixes the effect of staging with the effect of generating more candidates and picking.
 3. All generation used one model family (Claude), so model effects and structure effects are not separated.
-4. The final pick ⑥ was made by the model, not by people.
+4. The final pick 6 was made by the model, not by people.
 5. 30 of the 40 photos had circulated in Korean caption communities, so the model may have seen the original captions.
 
 ## Running it in another language
@@ -70,7 +70,7 @@ Nothing in the stage skeleton is Korean-specific. What is Korean-specific is the
 
 | Keep (the structure being tested) | Replace (culture- and language-specific) |
 |---|---|
-| Stage order ① → ② → ③ → filter → ⑤ → ⑥ | The humor sense in `sense/01_humor_sense.md` (one person's taste; write your own or your target audience's) |
+| Stage order 1 → 2 → 3 → filter → 5 → 6 | The humor sense in `sense/01_humor_sense.md` (one person's taste; write your own or your target audience's) |
 | One fresh session per stage and per lens, passing only files (`run/run_cli.py stage`) | The slang/meme lexicon `data/lexicon/joker_lexicon_current.json` (shape: `["term: meaning and usage", ...]`) |
 | The lens list in `structure/common/lenses.md` (translated in the stage diagram above) | Example files in `examples/` (`real_pool`, `legend`, `hard`): real funny replies, classic captions, top comments with like counts from your community |
 | Overlap filter against the obvious reactions (`--sim 0.5`, character bigrams) | Tone criteria inside the prompts (sentence length, endings, register) and the `BLOCK`/`BLOCK2` regexes in `run/run_cli.py`, which target Korean endings |
@@ -89,7 +89,7 @@ Practical notes:
 Requires Python 3.9+ (no extra packages) and any CLI agent that can read and write files in its working folder.
 
 ```
-# Claude Code, J stage ①
+# Claude Code, J stage 1
 python run/run_cli.py stage --cli "claude -p --allowedTools Read Write Glob" \
   --prompt structure/J/01_obvious.md --run runs/2026-12-02_claude_J \
   --posts inputs/example_posts.json --file "existing.json={}" --save s1.json
