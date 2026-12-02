@@ -139,6 +139,7 @@ def bars(px, title, data, vmax, step, colors):
         s += f'<line x1="{px}" y1="{yy:.1f}" x2="{px + n * (bw + gap)}" y2="{yy:.1f}" stroke="{LINE}" stroke-width=".8"/>'
         s += text(px - 8, yy + 4, f"{t}", 11, 400, MUT, "end")
     s += f'<line x1="{px}" y1="{base}" x2="{px + n * (bw + gap)}" y2="{base}" stroke="{INK}" stroke-width="1"/>'
+    s += f'<text x="{px - 40}" y="{top_ + hgt / 2}" font-size="11.5" fill="{MUT}" text-anchor="middle" transform="rotate(-90 {px - 40} {top_ + hgt / 2})">nominal endings (% of captions)</text>'
     for i, (lab, v, sub) in enumerate(data):
         x = px + 12 + i * (bw + gap)
         hh = v / vmax * hgt
@@ -151,9 +152,9 @@ def bars(px, title, data, vmax, step, colors):
     return s
 G = "#c4c9cf"
 cond = [("P", 23.3, ""), ("K", 20.0, ""), ("J", 40.0, ""), ("J2", 0, ""), ("J3", 0, "")]
-b += bars(80, "(a) Final captions by condition", cond, 48, 12, [G, G, BAD, ACC, ACC])
+b += bars(80, "(a) Nominal endings in final captions, by condition", cond, 48, 12, [G, G, BAD, ACC, ACC])
 stage = [("1", 14.0, "obvious"), ("2", 18.5, "lenses"), ("3", 42.3, "bridge"), ("4", 41.7, "filter"), ("5", 36.5, "polish")]
-b += bars(560, "(b) Traced stage by stage inside J", stage, 48, 12, [G, G, BAD, "#8c959f", "#8c959f"])
+b += bars(560, "(b) Nominal endings at each stage inside J", stage, 48, 12, [G, G, BAD, "#8c959f", "#8c959f"])
 b += text(560 + 12 + 2 * 74 + 25, 128, "appears here", 11.5, 700, BAD)
 b += text(40, H3 - 34, "Nominal endings jump from 18% to 42% at the 3. bridge; 5. polish, told to keep the meaning, only brings them down to 37%. J2 and J3, which handle tone separately, reach 0%.", 12, 400, MUT, "start")
 b += text(40, H3 - 14, "J2's 0% may include some effect of the ending filter (BLOCK2). J3 was already 0.2% (1 of 480) before filtering.", 12, 400, MUT, "start")

@@ -139,6 +139,7 @@ def bars(px, title, data, vmax, step, colors):
         s += f'<line x1="{px}" y1="{yy:.1f}" x2="{px + n * (bw + gap)}" y2="{yy:.1f}" stroke="{LINE}" stroke-width=".8"/>'
         s += text(px - 8, yy + 4, f"{t}", 11, 400, MUT, "end")
     s += f'<line x1="{px}" y1="{base}" x2="{px + n * (bw + gap)}" y2="{base}" stroke="{INK}" stroke-width="1"/>'
+    s += f'<text x="{px - 40}" y="{top_ + hgt / 2}" font-size="11.5" fill="{MUT}" text-anchor="middle" transform="rotate(-90 {px - 40} {top_ + hgt / 2})">명사형 끝맺음 비율 (%)</text>'
     for i, (lab, v, sub) in enumerate(data):
         x = px + 12 + i * (bw + gap)
         hh = v / vmax * hgt
@@ -151,9 +152,9 @@ def bars(px, title, data, vmax, step, colors):
     return s
 G = "#c4c9cf"
 cond = [("P", 23.3, ""), ("K", 20.0, ""), ("J", 40.0, ""), ("J2", 0, ""), ("J3", 0, "")]
-b += bars(80, "(a) 조건별 최종 제목", cond, 48, 12, [G, G, BAD, ACC, ACC])
+b += bars(80, "(a) 조건별 최종 제목: 명사형 끝맺음 비율", cond, 48, 12, [G, G, BAD, ACC, ACC])
 stage = [("1", 14.0, "뻔한 반응"), ("2", 18.5, "렌즈 발상"), ("3", 42.3, "다리"), ("4", 41.7, "거르기"), ("5", 36.5, "다듬기")]
-b += bars(560, "(b) J 안에서 단계별로 추적", stage, 48, 12, [G, G, BAD, "#8c959f", "#8c959f"])
+b += bars(560, "(b) J 단계별 명사형 끝맺음 비율", stage, 48, 12, [G, G, BAD, "#8c959f", "#8c959f"])
 b += text(560 + 12 + 2 * 74 + 25, 128, "여기서 생김", 11.5, 700, BAD)
 b += text(40, H3 - 34, "명사형은 3. 다리 단계에서 18% → 42%로 뛰고, 5. 다듬기가 뜻을 지키느라 37%까지만 내린다. 말투를 따로 다룬 J2·J3는 0%.", 12, 400, MUT, "start")
 b += text(40, H3 - 14, "J2의 0%에는 금지 끝맺음 필터(BLOCK2) 효과도 섞여 있다. J3는 필터 전에도 0.2%(480개 중 1개).", 12, 400, MUT, "start")
