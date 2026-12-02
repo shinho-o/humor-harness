@@ -24,7 +24,7 @@ If you split the way a funny person thinks into stages (list the obvious reactio
 - Predictions, contrasts, exclusion rules, the analysis script and the closing time were written down and **locked with sha256 before any responses**, then committed immediately. Every later design change was appended as "amendment N" and re-locked.
 - AI judgments are never ground truth; only human votes are. The researcher's own responses are excluded from the crowd analysis.
 
-![Stage structure: obvious reactions, parallel lenses, bridge, filter, tone layer, pick](figures/fig1_pipeline.svg)
+![Stage structure: obvious reactions, parallel lenses, bridge, filter, tone layer, pick](figures/fig1_pipeline_en.svg)
 
 The six stages:
 
@@ -48,11 +48,13 @@ input (photo or scene description)
 ## Results
 
 - **Crowd vote:** closed at 2 sessions (30 items). The locked analysis was run once; with 2 people the person-level bootstrap is meaningless, so the figure shows "insufficient sample" instead of verdicts. Output: [`data/results_htype2.json`](data/results_htype2.json).
+
+![Crowd vote: 2 sessions, no verdict](figures/fig0_results_en.svg)
 - **Tone (the clearest finding):** awkward nominal endings (a Korean register that reads as "AI summarising") appeared at the bridge stage (19% of lens ideas → 42% of bridge sentences) and disappeared once tone was handled as its own stage (J3: 0.2% before filtering; J2 and J3 final: 0%). Final rates: P 23%, K 20%, J 40%, J2 0%, J3 0%.
 - **New Yorker Caption Contest ablation (English):** removing layers one at a time, the only confirmed effect was "generate many candidates, then pick" (+11.4 percentile points, 95% CI 4.0–18.7). Principle, culture and audience layers had intervals crossing 0. Scored by a taste model (pairwise accuracy 0.626), not human votes.
 - **Field trial:** five AI comments posted on public Instagram humor accounts were far from the top human comments and were deleted by the researcher.
 
-![Tone change by condition and by J stage](figures/fig3_tone.svg)
+![Tone change by condition and by J stage](figures/fig3_tone_en.svg)
 
 ## Limitations
 
@@ -97,6 +99,10 @@ python run/run_cli.py stage --cli "codex exec --full-auto --skip-git-repo-check"
 ```
 
 The full sequence per condition is in [`AGENTS.md`](AGENTS.md) (Korean; a coding agent can follow it directly: "Run J3 on inputs/example_posts.json following AGENTS.md"). `run_cli.py blind` builds a comparison file with condition names hidden. If any session fails, the runner saves the successful chunks, reports missing ids and exits with code 1 rather than filling gaps silently. Tests: `python run/tests/test_run_cli.py`. Lock check: `python data/plan/verify_locks.py`.
+
+## Conditions
+
+![Five conditions add one component at a time](figures/fig2_conditions_en.svg)
 
 ## Repository layout
 
